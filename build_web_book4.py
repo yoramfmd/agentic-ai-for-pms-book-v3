@@ -32,6 +32,7 @@ JSONLD = f'''<script type="application/ld+json">
 {{
   "@context": "https://schema.org",
   "@type": "Book",
+  "@id": "{CANON}#book",
   "name": "{SITE_TITLE}",
   "alternativeHeadline": "{SITE_SUB}",
   "description": "{BOOK_DESC}",
@@ -51,7 +52,8 @@ JSONLD = f'''<script type="application/ld+json">
   ],
   "isPartOf": {{
     "@type": "BookSeries",
-    "name": "Agentic AI for Product Leaders",
+    "@id": "https://agenticaiproductmanagement.com/#series",
+    "name": "The Agentic AI Series",
     "url": "https://agenticaiproductmanagement.com/"
   }}
 }}

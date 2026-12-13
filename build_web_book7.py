@@ -39,6 +39,7 @@ after the final lock. Run it, read book7/, and publish deliberately.
 from __future__ import annotations
 
 import html
+import json
 import re
 import shutil
 import sys
@@ -60,6 +61,29 @@ BOOK_DESC = (
     "fictional company followed through five phases of building an agent, with "
     "the thirty procedure cards and eleven case-file exhibits the project produced."
 )
+
+BOOK_SCHEMA = {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    "@id": CANON + "#book",
+    "name": SITE_TITLE,
+    "alternativeHeadline": SITE_SUB,
+    "description": BOOK_DESC,
+    "url": CANON,
+    "author": {
+        "@type": "Person",
+        "@id": "https://yoramfriedman.com/#person",
+        "name": "Yoram Friedman, MD",
+        "url": "https://yoramfriedman.com/",
+    },
+    "inLanguage": "en",
+    "isPartOf": {
+        "@type": "BookSeries",
+        "@id": "https://agenticaiproductmanagement.com/#series",
+        "name": "The Agentic AI Series",
+        "url": "https://agenticaiproductmanagement.com/",
+    },
+}
 
 # ---------------------------------------------------------------------------
 # Section map. Key is the H3 heading text exactly as it appears in the source,
@@ -594,6 +618,9 @@ def main() -> None:
 <title>{html.escape(SITE_TITLE)}</title>
 <meta name="description" content="{html.escape(BOOK_DESC)}">
 <link rel="canonical" href="{CANON}">
+<script type="application/ld+json">
+{json.dumps(BOOK_SCHEMA, ensure_ascii=False, indent=2)}
+</script>
 <link rel="stylesheet" href="styles.css">
 <style>
 {LANDING_CSS}
