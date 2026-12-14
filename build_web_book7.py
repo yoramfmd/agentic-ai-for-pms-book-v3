@@ -54,7 +54,7 @@ OUT = HERE / "book7"
 SITE_TITLE = "Agentic AI for Product Leaders"
 SITE_SUB = "One agent, one company, from the sentence that proposed it to the year after it launched"
 CANON = "https://agenticaiproductmanagement.com/book7/"
-HUB = "../index.html"
+HUB = "../"
 OSTERMILL_URL = "https://ostermill.com/"
 BOOK_DESC = (
     "The fifth book in the series, and the one built the other way: a single "
@@ -424,7 +424,7 @@ def shell(title: str, desc: str, fname: str, meta: str, body: str,
 <div class="book">
   <aside class="sidebar">
     <div class="sidebar-hub"><a href="{HUB}">&larr; All Books</a></div>
-    <div class="sidebar-brand"><a href="index.html">{html.escape(SITE_TITLE)}</a>
+    <div class="sidebar-brand"><a href="./">{html.escape(SITE_TITLE)}</a>
       <div class="sidebar-brand-sub">{html.escape(SITE_SUB)}</div></div>
 {sidebar}
   </aside>

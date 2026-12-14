@@ -179,7 +179,7 @@ def build_article(w):
     mb = round(w['bytes'] / 1024)
     figs = w['figures']
     page = head + f"""<div class="wp wp-art">
-  <div class="wp-back"><a href="index.html">&larr; All whitepapers</a></div>
+  <div class="wp-back"><a href="./">&larr; All whitepapers</a></div>
   <div class="wp-eyebrow">Whitepaper &middot; {esc(w['question'])}</div>
   <h1 class="wp-h1">{esc(w['title'])}</h1>
   <div class="wp-sub">{esc(w['subtitle'])}</div>
@@ -241,7 +241,7 @@ def build_landing(papers):
     </a>""")
 
     page = head + """<div class="wp">
-  <div class="wp-back"><a href="../index.html">&larr; All books</a></div>
+  <div class="wp-back"><a href="../">&larr; All books</a></div>
   <div class="wp-hero">
     <div class="wp-eyebrow">Whitepapers &nbsp;&middot;&nbsp; Agentic AI for Product Leaders</div>
     <h1 class="wp-h1">Eight papers, one question each</h1>

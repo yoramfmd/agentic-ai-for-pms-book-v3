@@ -22,7 +22,7 @@ OUT.mkdir(exist_ok=True)
 SITE_TITLE = "Why Agentic AI Products Fail"
 SITE_SUB   = "A Product Manager's Guide to Designing the Supervisory Layer"
 CANON      = "https://agenticaiproductmanagement.com/book4/"
-HUB        = "../index.html"
+HUB        = "../"
 
 # JSON-LD Book schema for the landing page. Hand-added to each book index in an
 # earlier pass and not emitted by any builder, so a rebuild silently dropped it.
@@ -324,7 +324,7 @@ def split_manuscript(text: str) -> dict[str, str]:
 def build_sidebar(active_slug: str) -> str:
     items = []
     items.append(f'    <div class="sidebar-hub"><a href="{HUB}">&larr; All Books</a></div>')
-    items.append(f'    <div class="sidebar-brand"><a href="index.html">{SITE_TITLE}</a>'
+    items.append(f'    <div class="sidebar-brand"><a href="./">{SITE_TITLE}</a>'
                  f'<div class="sidebar-brand-sub">{SITE_SUB}</div></div>')
 
     current_section = None
@@ -425,7 +425,11 @@ def generate():
         # Description: first real paragraph after H1
         body_only = re.sub(r"^# .+\n", "", md, count=1)
         desc_match = re.search(r"^(?!#|>|-|\|)\S.+$", body_only, re.MULTILINE)
-        desc = (desc_match.group(0)[:200] if desc_match else label)
+        desc = {
+            "appendix-b": "Apply the field manual from Why Agentic AI Products Fail to an agent on your roadmap, from naming its four layers to planning supervision.",
+            "glossary": "Look up the terms used in Why Agentic AI Products Fail, including the people and processes needed to supervise agents in production.",
+            "references": "Explore the research, field observations and sources behind Why Agentic AI Products Fail, including evidence on how AI changes work.",
+        }.get(sl, desc_match.group(0)[:200] if desc_match else label)
 
         # Meta line
         if num:

@@ -28,7 +28,7 @@ OUT.mkdir(exist_ok=True)
 SITE_TITLE = "Agentic AI PM Skill Package"
 SITE_SUB   = "The lifecycle, as working aids a PM can invoke at the moment of need"
 CANON      = "https://agenticaiproductmanagement.com/skills/"
-HUB        = "../index.html"
+HUB        = "../"
 RELEASES   = "https://github.com/yoramfmd/agentic-ai-pm-skill-package/releases/latest"
 REPO_URL   = "https://github.com/yoramfmd/agentic-ai-pm-skill-package"
 
@@ -255,7 +255,7 @@ def render_body(md: str) -> str:
 def build_sidebar(active_slug: str) -> str:
     items = []
     items.append(f'    <div class="sidebar-hub"><a href="{HUB}">&larr; The Agentic AI Series</a></div>')
-    items.append(f'    <div class="sidebar-brand"><a href="index.html">{SITE_TITLE}</a>'
+    items.append(f'    <div class="sidebar-brand"><a href="./">{SITE_TITLE}</a>'
                  f'<div class="sidebar-brand-sub">{SITE_SUB}</div></div>')
     items.append('    <ul class="sidebar-list">')
     for slug_, eyebrow, color in SKILLS:
@@ -275,6 +275,12 @@ def page_shell(skill_slug: str, eyebrow: str, color: str, title: str, descriptio
     sidebar = build_sidebar(skill_slug)
     install_url = f"{REPO_URL}/raw/main/releases/{skill_slug}.skill"
     desc_meta = html.escape(description[:160])
+    design_example = """    <h2 id="reminder-example">When should a reminder agent stay silent?</h2>
+    <p><strong>Input.</strong> A domestic invoice for €4,800 is 14 days overdue. The ledger shows no dispute. The customer emailed a complaint this morning.</p>
+    <p><strong>Decision rule.</strong> An open complaint overrides the ledger. Hold the reminder and send the case to a person for review.</p>
+    <p><strong>Acceptance test.</strong> Run the case twice. Expect one review item and zero attempts to send a reminder. Then try a clean invoice and check that the agent asks for approval before sending.</p>
+    <p><a href="https://evaltank.com/#trial">Try the reminder case in EvalTank</a></p>
+""" if skill_slug == "agentic-pm-design" else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -346,7 +352,7 @@ def page_shell(skill_slug: str, eyebrow: str, color: str, title: str, descriptio
           <a class="install-btn install-secondary" href="{RELEASES}" target="_blank" rel="noopener">Install all {count_word()}</a>
         </div>
       </div>
-{body_html}
+{design_example}{body_html}
     </div>
   </div>
 </div>

@@ -27,7 +27,7 @@ OUT        = HERE / "book4"
 SITE_TITLE = "Why Agentic AI Products Fail"
 SITE_SUB   = "Building Channel 1 and the Supervisory Layer That Governs It"
 CANON      = "https://agenticaiproductmanagement.com/book4/"
-HUB        = "../index.html"
+HUB        = "../"
 
 PART_LABELS = {
     "front": "Front Matter",
@@ -183,7 +183,7 @@ def render_body(md):
 def build_sidebar(active_slug):
     items = [
         f'    <div class="sidebar-hub"><a href="{HUB}">&larr; All Books</a></div>',
-        f'    <div class="sidebar-brand"><a href="index.html">{SITE_TITLE}</a>'
+        f'    <div class="sidebar-brand"><a href="./">{SITE_TITLE}</a>'
         f'<div class="sidebar-brand-sub">{SITE_SUB}</div></div>',
     ]
     cur = None; list_open = False

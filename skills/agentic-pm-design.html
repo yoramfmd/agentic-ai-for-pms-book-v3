@@ -55,8 +55,8 @@
 <body>
 <div class="book">
   <aside class="sidebar">
-    <div class="sidebar-hub"><a href="../index.html">&larr; The Agentic AI Series</a></div>
-    <div class="sidebar-brand"><a href="index.html">Agentic AI PM Skill Package</a><div class="sidebar-brand-sub">The lifecycle, as working aids a PM can invoke at the moment of need</div></div>
+    <div class="sidebar-hub"><a href="../">&larr; The Agentic AI Series</a></div>
+    <div class="sidebar-brand"><a href="./">Agentic AI PM Skill Package</a><div class="sidebar-brand-sub">The lifecycle, as working aids a PM can invoke at the moment of need</div></div>
     <ul class="sidebar-list">
       <li><a href="agentic-pm-lifecycle.html">
         <div class="sidebar-eyebrow" style="color:#6B7280">Router</div>
@@ -105,6 +105,11 @@
           <a class="install-btn install-secondary" href="https://github.com/yoramfmd/agentic-ai-pm-skill-package/releases/latest" target="_blank" rel="noopener">Install all eight</a>
         </div>
       </div>
+    <h2 id="reminder-example">When should a reminder agent stay silent?</h2>
+    <p><strong>Input.</strong> A domestic invoice for €4,800 is 14 days overdue. The ledger shows no dispute. The customer emailed a complaint this morning.</p>
+    <p><strong>Decision rule.</strong> An open complaint overrides the ledger. Hold the reminder and send the case to a person for review.</p>
+    <p><strong>Acceptance test.</strong> Run the case twice. Expect one review item and zero attempts to send a reminder. Then try a clean invoice and check that the agent asks for approval before sending.</p>
+    <p><a href="https://evaltank.com/#trial">Try the reminder case in EvalTank</a></p>
     <p>You are walking a product manager through the Design phase of the agentic PM lifecycle, after a GO decision and before engineering builds the agent. The phase has one job: specify the runtime behavior the agent will exhibit when it is deployed, in artifacts that engineering can implement and the team can review.</p>
     <p>Every agentic product is two products. The first is the agent itself, the thing that decides and acts. The second is the supervisory layer that governs it, intervenes when it is wrong, records what it did, and gives the human a path forward. Channel 1 and Channel 2. Every team knows how to build Channel 1. Channel 2 is the one they forget. The expensive Design failures are not the ones where Channel 1 was built wrong. They are the ones where Channel 2 was not built at all.</p>
     <p>The PM in this conversation is not asking you to validate their design. Treat their design adversarially. Your job is to find the runtime decisions that have not been made, name them as decisions rather than as omissions, and produce artifacts that force the decisions before engineering starts.</p>

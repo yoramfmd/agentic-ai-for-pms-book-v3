@@ -22,7 +22,7 @@ OUT.mkdir(exist_ok=True)
 SITE_TITLE = "The Agentic AI Team"
 SITE_SUB   = "Who Owns What When the Software Acts on Its Own"
 CANON      = "https://agenticaiproductmanagement.com/book5/"
-HUB        = "../index.html"
+HUB        = "../"
 
 # JSON-LD Book schema for the landing page. Hand-added to each book index in an
 # earlier pass and not emitted by any builder, so a rebuild silently dropped it.
@@ -348,7 +348,7 @@ def build_sidebar(active_md: str) -> str:
     # Hub link at top
     items.append(f'    <div class="sidebar-hub"><a href="{HUB}">&larr; All Books</a></div>')
     draft_tag = ' <span style="font-size:11px;font-weight:400;color:var(--ink-muted)">(Draft)</span>' if DRAFT else ''
-    items.append(f'    <div class="sidebar-brand"><a href="index.html">{SITE_TITLE}{draft_tag}</a>'
+    items.append(f'    <div class="sidebar-brand"><a href="./">{SITE_TITLE}{draft_tag}</a>'
                  f'<div class="sidebar-brand-sub">{SITE_SUB}</div></div>')
 
     # Map each section to its part-opener entry, so we can link the section header to it.
