@@ -12,6 +12,7 @@ from __future__ import annotations
 import re, html, shutil
 from pathlib import Path
 
+from _author import AUTHOR, LINKS, META, SIGNATURE, metadata
 from _bookpaths import book_source, shared_css  # single source of truth for where manuscripts live
 
 HERE       = Path(__file__).resolve().parent
@@ -359,6 +360,7 @@ def page_shell(title, desc, sl, meta_line, sidebar, body, prev_link, next_link):
 <title>{html.escape(title)} &mdash; {SITE_TITLE}</title>
 <meta name="description" content="{html.escape(desc[:160])}">
 <link rel="canonical" href="{CANON}{fname(sl)}">
+{metadata("Chapter", title, CANON + fname(sl), CANON)}
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="The Agentic AI Series">
 <meta property="og:title" content="{html.escape(title)}">
@@ -391,6 +393,7 @@ def page_shell(title, desc, sl, meta_line, sidebar, body, prev_link, next_link):
     <div class="chapter">
       <div class="chapter-meta">{meta_line}</div>
       {body}
+{SIGNATURE}
 {nav_row}
     </div>
   </div>
@@ -478,6 +481,7 @@ def generate_index():
 <title>{SITE_TITLE} &mdash; {SITE_SUB}</title>
 <meta name="description" content="Every agentic product is two products: the agent that acts, and the supervisory layer that governs it. This book is about the supervisory layer, its four dimensions, its failure modes, and how to build it deliberately.">
 <link rel="canonical" href="{CANON}">
+{META}
 <link rel="stylesheet" href="styles.css">
 <style>
   body {{ font-family: var(--serif); }}
@@ -522,7 +526,7 @@ def generate_index():
     <div class="landing-eyebrow">Book 2 in the series</div>
     <h1 class="landing-title">{SITE_TITLE}</h1>
     <p class="landing-subtitle">{SITE_SUB}</p>
-    <div class="landing-byline">By <a href="https://www.linkedin.com/in/yoramf/" target="_blank" rel="noopener">Yoram Friedman</a></div>
+    <div class="landing-byline">By {AUTHOR}</div>
   </div>
 
   <div class="landing-section">
@@ -542,7 +546,8 @@ def generate_index():
   </div>
 
   <footer class="landing-footer">
-    <p>Free to read online. &copy; 2026 Yoram Friedman. All rights reserved. &nbsp;&middot;&nbsp; <a href="{HUB}">All Books</a></p>
+    {LINKS}
+    <p>Free to read online. &copy; 2026 Yoram Friedman. All rights reserved.</p>
   </footer>
 </div>
 </body>

@@ -45,6 +45,7 @@ import shutil
 import sys
 from pathlib import Path
 
+from _author import AUTHOR, LINKS, META, SIGNATURE, metadata
 from _bookpaths import book_source, shared_css  # single source of truth for where manuscripts live
 
 HERE = Path(__file__).resolve().parent
@@ -416,6 +417,7 @@ def shell(title: str, desc: str, fname: str, meta: str, body: str,
 <title>{html.escape(full)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{CANON}{fname if fname != 'index.html' else ''}">
+{metadata("Chapter", title, CANON + fname, CANON)}
 <link rel="stylesheet" href="styles.css">
 <style>{APPARATUS_CSS}{COMPANION_CSS if fname == "companion-site.html" else ""}</style>
 <script defer src="/assets/analytics.js" data-umami-id="6701185a-719e-4b6f-baaf-dcd504ef6b1a" data-site-analytics="umami-v2"></script>
@@ -433,6 +435,7 @@ def shell(title: str, desc: str, fname: str, meta: str, body: str,
       <div class="chapter-meta">{html.escape(meta)}</div>
       <h1>{html.escape(title)}</h1>
 {body}
+{SIGNATURE}
 {pager}
     </div>
   </div>
@@ -618,6 +621,7 @@ def main() -> None:
 <title>{html.escape(SITE_TITLE)}</title>
 <meta name="description" content="{html.escape(BOOK_DESC)}">
 <link rel="canonical" href="{CANON}">
+{META}
 <script type="application/ld+json">
 {json.dumps(BOOK_SCHEMA, ensure_ascii=False, indent=2)}
 </script>
@@ -634,7 +638,7 @@ def main() -> None:
     <div class="landing-eyebrow">Book 5 in the series &nbsp;&middot;&nbsp; Published</div>
     <h1 class="landing-title">{html.escape(SITE_TITLE)}</h1>
     <p class="landing-subtitle">{html.escape(SITE_SUB)}</p>
-    <div class="landing-byline">By <a href="https://www.linkedin.com/in/yoramf/" target="_blank" rel="noopener">Yoram Friedman</a></div>
+    <div class="landing-byline">By {AUTHOR}</div>
   </div>
   <div class="landing-section">
     <p>The first four books are built out of documented incidents and cited research. This one is built the other way, around a single company that does not exist: Ostermill Industrial Supply, followed from the sentence that proposed an agent to the year after it launched.</p>
@@ -651,7 +655,7 @@ def main() -> None:
 {toc_cards()}
   </div>
   <footer class="landing-footer">
-    <a href="{HUB}">All books in the series</a>
+    {LINKS}
   </footer>
 </div>
 </body>

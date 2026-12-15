@@ -19,6 +19,7 @@ Output: book4/appendix-a.html, book4/appendix-b.html, book4/glossary.html, book4
 import re, html
 from pathlib import Path
 
+from _author import SIGNATURE, metadata
 from _bookpaths import book_source  # single source of truth for where sources live
 
 HERE       = Path(__file__).resolve().parent
@@ -211,6 +212,7 @@ def page_shell(title, desc, sl, sidebar, body, prev_link, next_link):
 <title>{html.escape(title)} &mdash; {SITE_TITLE}</title>
 <meta name="description" content="{html.escape(desc[:160])}">
 <link rel="canonical" href="{CANON}{fname(sl)}">
+{metadata("Chapter", title, CANON + fname(sl), CANON)}
 <link rel="stylesheet" href="styles.css">
 <style>
   .sidebar-hub {{ margin-bottom: var(--space-4); padding-bottom: var(--space-3);
@@ -231,6 +233,7 @@ def page_shell(title, desc, sl, sidebar, body, prev_link, next_link):
     <div class="chapter">
       <div class="chapter-meta">Back Matter</div>
       {body}
+{SIGNATURE}
 {nav_row}
     </div>
   </div>

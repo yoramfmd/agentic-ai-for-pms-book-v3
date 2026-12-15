@@ -6,6 +6,9 @@
 <title>Chapter 10: Operational Guardrails: Budgets, Ceilings, Kill-Switches &mdash; Why Agentic AI Products Fail</title>
 <meta name="description" content="Two agents in a production research system started talking to each other. One analyzed, the other verified, and a misclassified error taught the pair to treat &quot;">
 <link rel="canonical" href="https://agenticaiproductmanagement.com/book4/ch10-guardrails.html">
+<meta name="author" content="Yoram Friedman, MD">
+<link rel="stylesheet" href="../assets/author.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Chapter 10: Operational Guardrails: Budgets, Ceilings, Kill-Switches", "url": "https://agenticaiproductmanagement.com/book4/ch10-guardrails.html", "author": {"@type": "Person", "@id": "https://yoramfriedman.com/#person", "name": "Yoram Friedman", "honorificSuffix": "MD", "url": "https://yoramfriedman.com/"}, "isPartOf": {"@type": "Book", "@id": "https://agenticaiproductmanagement.com/book4/#book", "url": "https://agenticaiproductmanagement.com/book4/"}}</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="The Agentic AI Series">
 <meta property="og:title" content="Chapter 10: Operational Guardrails: Budgets, Ceilings, Kill-Switches">
@@ -118,6 +121,16 @@
     <h3 id="who-owns-which-guardrail">Who owns which guardrail</h3>
     <p>The controls split cleanly across the team, and naming the owner is half of making them real. Engineering and platform own the kill switch, the circuit breakers, the backoff, and the pre-call enforcement plumbing, because those are mechanisms. You own the <em>numbers</em> and the <em>escalation</em>: what the token, request, and wall-clock ceilings are, what spending velocity counts as abnormal, who gets paged at the warning tier and who at the emergency tier, and what the agent is even allowed to do that would be worth stopping. Those are product decisions disguised as infrastructure settings, and if you leave them implicit they get set to whatever the framework defaulted to, which for cost is usually nothing. A useful tell at a launch review: ask what the agent&rsquo;s daily ceiling is and who gets paged when its hourly burn rate triples. If the answer to the first is &ldquo;we have a monthly budget alert&rdquo; and the answer to the second is a shrug, the agent has no brakes, only a receipt.</p>
     <p>So take one production agent you are responsible for and write its three ceilings as three numbers, token, request, wall-clock, and then write the name of the person whose phone rings at minute five of a runaway. If you cannot fill in a ceiling, that dimension is uncapped right now, in production, on a platform that will email you about it after the money is gone. And if you cannot fill in the name, the answer is you, on Monday, reading the bill.</p>
+<div class="yf-signature">
+  <div class="yf-name"><a rel="author" href="https://yoramfriedman.com/">Yoram Friedman, MD</a></div>
+  <div>Physician, product leader and author of the Agentic AI Series</div>
+  <div class="yf-reading-links">
+    <a href="https://yoramfriedman.com/">yoramfriedman.com</a>
+    <a href="https://data-decisions-and-clinics.com/">Articles</a>
+    <a href="https://agenticaiproductmanagement.com/">Books</a>
+    <a href="https://www.linkedin.com/in/yoramf/">LinkedIn</a>
+  </div>
+</div>
   <div class="chapter-nav"><a class="prev" href="ch09-evals.html">Evals: What the Checkmarks Prove</a><a class="next" href="ch11-observation.html">You Can’t Measure What You Didn’t Design</a></div>
     </div>
   </div>

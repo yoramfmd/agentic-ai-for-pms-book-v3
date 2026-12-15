@@ -6,6 +6,9 @@
 <title>Chapter 9: Evals: What the Checkmarks Prove &mdash; Why Agentic AI Products Fail</title>
 <meta name="description" content="In early 2026 a health system paused the rollout of a care-coordination agent that had passed every offline eval the vendor ran and every unit test the integrat">
 <link rel="canonical" href="https://agenticaiproductmanagement.com/book4/ch09-evals.html">
+<meta name="author" content="Yoram Friedman, MD">
+<link rel="stylesheet" href="../assets/author.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Chapter 9: Evals: What the Checkmarks Prove", "url": "https://agenticaiproductmanagement.com/book4/ch09-evals.html", "author": {"@type": "Person", "@id": "https://yoramfriedman.com/#person", "name": "Yoram Friedman", "honorificSuffix": "MD", "url": "https://yoramfriedman.com/"}, "isPartOf": {"@type": "Book", "@id": "https://agenticaiproductmanagement.com/book4/#book", "url": "https://agenticaiproductmanagement.com/book4/"}}</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="The Agentic AI Series">
 <meta property="og:title" content="Chapter 9: Evals: What the Checkmarks Prove">
@@ -128,6 +131,16 @@
     <h3 id="evals-are-a-signal-you-are-the-gate">Evals are a signal; you are the gate</h3>
     <p>Engineering runs the evals. You own what success means, and that turns into a short list of things only you can hold. You define what graceful failure looks like, because an agent that cannot finish a task will either fail silently or fail legibly and only one is acceptable. You insist on the end-to-end number, run many times, not the flattering component averages. You own the coverage decision and sign off on the gaps in writing, not just the scores. You require state validation alongside semantic validation. You ask whether the judge is calibrated and refuse to read scores whose noise floor is unknown. You own the version policy, because a change in the model is a change in the product. And you set the tradeoff among cost, latency, reliability, and oversight, because if you leave it implicit the system ships to whatever the last test configuration happened to encode.</p>
     <p>The release meeting for an agentic system looks identical from the outside. Someone updated the board, the dev lead has a demo, the checkmarks are green. What changed is what they prove: that the agent behaved correctly in the scenarios someone thought to test, under controlled conditions, at one moment in time, against a model that may not be the one running next month. That is worth having. It is not the same as knowing the product is reliable, and the distance between the two is yours. Take the agent you are closest to shipping and find the one number everyone in the room trusts. Then ask what it would look like for that number to be green while the decision underneath it is wrong, and whether anything in your current gate would catch it.</p>
+<div class="yf-signature">
+  <div class="yf-name"><a rel="author" href="https://yoramfriedman.com/">Yoram Friedman, MD</a></div>
+  <div>Physician, product leader and author of the Agentic AI Series</div>
+  <div class="yf-reading-links">
+    <a href="https://yoramfriedman.com/">yoramfriedman.com</a>
+    <a href="https://data-decisions-and-clinics.com/">Articles</a>
+    <a href="https://agenticaiproductmanagement.com/">Books</a>
+    <a href="https://www.linkedin.com/in/yoramf/">LinkedIn</a>
+  </div>
+</div>
   <div class="chapter-nav"><a class="prev" href="ch08-two-hitl.html">Two Kinds of Human-in-the-Loop</a><a class="next" href="ch10-guardrails.html">Operational Guardrails</a></div>
     </div>
   </div>

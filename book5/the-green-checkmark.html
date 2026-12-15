@@ -6,6 +6,9 @@
 <title>The Green Checkmark Nobody Owned &mdash; The Agentic AI Team</title>
 <meta name="description" content="Picture a health system rolling out a care-coordination agent that has passed every offline evaluation the vendor ran and every test the integration team wrote.">
 <link rel="canonical" href="https://agenticaiproductmanagement.com/book5/the-green-checkmark.html">
+<meta name="author" content="Yoram Friedman, MD">
+<link rel="stylesheet" href="../assets/author.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "The Green Checkmark Nobody Owned", "url": "https://agenticaiproductmanagement.com/book5/the-green-checkmark.html", "author": {"@type": "Person", "@id": "https://yoramfriedman.com/#person", "name": "Yoram Friedman", "honorificSuffix": "MD", "url": "https://yoramfriedman.com/"}, "isPartOf": {"@type": "Book", "@id": "https://agenticaiproductmanagement.com/book5/#book", "url": "https://agenticaiproductmanagement.com/book5/"}}</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="The Agentic AI Series">
 <meta property="og:title" content="The Green Checkmark Nobody Owned">
@@ -112,6 +115,16 @@
     <p>Engineering owns the harness: building the eval infrastructure, running the suite, producing the number. The eval owner owns the trustworthiness of that number: the golden dataset&rsquo;s construction and upkeep, the pass-rate discipline rather than the single run, the judge&rsquo;s calibration against a human-labeled set with a threshold committed before the result is seen, the coverage statement including the deferred scenarios, and the treatment of every model update as a deployment that triggers a regression run. The domain expert owns correctness: whether the answers the golden dataset blesses are right in the world, and whether the standards it encodes are current, which is the one judgment no amount of eval engineering can manufacture and the one the cardiology case rested on. And the product manager owns the gate: what success means, what graceful failure looks like, which tradeoffs among cost and latency and reliability the product will accept, and the decision to ship or not, made on a green checkmark they now have reason to trust because three other people stand behind it.</p>
     <p>There is one discipline that binds the four, and it is the eval owner&rsquo;s to drive: the green checkmark must come with its provenance, not just its color. A pass that arrives as a single green light is a pass with its chain of custody hidden, and a hidden chain of custody is where the expired guideline lives. A pass that arrives with its pass rate, its worst slice, the share of cases that passed on every run, its judge calibration, its coverage gaps, and a domain sign-off is a pass the product manager can actually gate on, because each link in the chain has a name attached. The difference between those two checkmarks is invisible in the release meeting, where both render as the same green. It becomes visible ten weeks later, in a cardiology ward, when someone reads the output closely enough to notice what the checkmark never checked. The clinical-AI literature has a name for the failure this prevents, the <em>attributability gap</em>, the situation where a system made a consequential call and no one can say which judgment, whose threshold, which sign-off it actually rests on, so that when it is wrong the accountability bounces from hand to hand and lands nowhere. A checkmark that carries its provenance is the audit surface refusing to let the accountability bounce: every link in the chain has a name, so the question &ldquo;who decided this&rdquo; has an answer before anyone has to ask it under oath.</p>
     <p>Take the agent your team is closest to shipping and find the one eval number everyone in the room trusts. Then ask, of specific people and not the dashboard: who keeps the golden dataset current, who calibrated the judge, who signed that the answers it grades against are still correct in the world, and what it would look like for that number to be green while the decision underneath it is wrong. If the answer to any of those is that no one owns it, you have not found a gap in the test plan. You have found the cardiology ward, ten weeks early, while there is still time to put a name on the link that breaks. That question, and the others each chapter in this part leaves you with, are gathered into one instrument at the back of the book, the seam audit, to be run on one agent in one sitting.</p>
+<div class="yf-signature">
+  <div class="yf-name"><a rel="author" href="https://yoramfriedman.com/">Yoram Friedman, MD</a></div>
+  <div>Physician, product leader and author of the Agentic AI Series</div>
+  <div class="yf-reading-links">
+    <a href="https://yoramfriedman.com/">yoramfriedman.com</a>
+    <a href="https://data-decisions-and-clinics.com/">Articles</a>
+    <a href="https://agenticaiproductmanagement.com/">Books</a>
+    <a href="https://www.linkedin.com/in/yoramf/">LinkedIn</a>
+  </div>
+</div>
   <div class="chapter-nav"><a class="prev" href="the-boundary-and-the-wall.html">The Boundary and the Wall</a><a class="next" href="who-watches-who-stops.html">Who Watches It, and Who Can Stop It</a></div>
     </div>
   </div>
