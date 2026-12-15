@@ -6,6 +6,9 @@
 <title>Chapter 3: Not Every Problem Deserves an Agent &mdash; Why Agentic AI Products Fail</title>
 <meta name="description" content="The cheapest agent is the one you decide not to build. Most agentic failures I have seen did not happen in production; they happened at the moment someone confu">
 <link rel="canonical" href="https://agenticaiproductmanagement.com/book4/ch03-not-every-problem.html">
+<meta name="author" content="Yoram Friedman, MD">
+<link rel="stylesheet" href="../assets/author.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Chapter 3: Not Every Problem Deserves an Agent", "url": "https://agenticaiproductmanagement.com/book4/ch03-not-every-problem.html", "author": {"@type": "Person", "@id": "https://yoramfriedman.com/#person", "name": "Yoram Friedman", "honorificSuffix": "MD", "url": "https://yoramfriedman.com/"}, "isPartOf": {"@type": "Book", "@id": "https://agenticaiproductmanagement.com/book4/#book", "url": "https://agenticaiproductmanagement.com/book4/"}}</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="The Agentic AI Series">
 <meta property="og:title" content="Chapter 3: Not Every Problem Deserves an Agent">
@@ -135,6 +138,16 @@
     <h3 id="a-worked-suitability-sheet">A worked suitability sheet</h3>
     <p>The chapter&rsquo;s practical output is a sheet you fill in before building, not a principle to nod at. For one candidate agent: state the repeating problem in one sentence with no mention of AI; list the bounded set of tools; name what happens when it is wrong and whether that is recoverable; name the measure of good output <em>and</em> whether you would stake a decision on it; estimate the architecture multiplier and the fully-loaded per-task cost against the task&rsquo;s value and volume; and place it on the Autonomy Ladder at the rung it has earned. If any line is blank or any test fails, you have not necessarily killed the idea, but you have found exactly where it is weak, and you owe yourself one written sentence on why you are building it anyway. Whether that sentence would survive being read aloud to your CFO is a fair test of whether you believe it.</p>
     <p>Take one agent through the sheet, and keep it; this book returns to it. A support team wants to automate refunds: a customer asks for their money back, and today a human reads the request and decides. It repeats at volume, which passes the first test. The tool set is bounded, read the order and account, issue a refund, or escalate, which passes the second. Consequences are mostly recoverable, a wrong refund can be clawed back within a window, which passes the third but only conditionally, and that condition is where the boundary will later have to sit. And the measure of good output is the hard one: you can measure whether a refund was issued, but &ldquo;issued&rdquo; is not &ldquo;correct,&rdquo; and you would not stake the company&rsquo;s margin on the agent&rsquo;s judgment about the truly ambiguous cases, so the fourth test passes only if you build the evals and the supervision that make the output trusted, not merely measurable. On the Autonomy Ladder it earns, at most, the rung where it resolves the clear cases and escalates the rest. That is a buildable agent, and a revealing one, because every place the sheet came back &ldquo;yes, but&rdquo; is a place the supervisory layer will have to do work. Hold onto the refund agent; it reappears as the worked example runs through the design, operation, and human-system chapters, and it is the agent whose two briefs close the book in Appendix A.</p>
+<div class="yf-signature">
+  <div class="yf-name"><a rel="author" href="https://yoramfriedman.com/">Yoram Friedman, MD</a></div>
+  <div>Physician, product leader and author of the Agentic AI Series</div>
+  <div class="yf-reading-links">
+    <a href="https://yoramfriedman.com/">yoramfriedman.com</a>
+    <a href="https://data-decisions-and-clinics.com/">Articles</a>
+    <a href="https://agenticaiproductmanagement.com/">Books</a>
+    <a href="https://www.linkedin.com/in/yoramf/">LinkedIn</a>
+  </div>
+</div>
   <div class="chapter-nav"><a class="prev" href="ch02-not-a-bridge.html">You Are Not a Bridge Anymore</a><a class="next" href="ch04-how-work-splits.html">How the Work Splits</a></div>
     </div>
   </div>

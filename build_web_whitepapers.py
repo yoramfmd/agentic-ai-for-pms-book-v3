@@ -8,6 +8,7 @@ one landing page plus one article page per paper.
     python3 build_web_whitepapers.py [slug ...]      # default: all in manifest
 """
 import json, os, re, sys, shutil
+from _author import AUTHOR, META, PERSON, SIGNATURE
 
 SRC   = os.path.dirname(os.path.abspath(__file__))
 WORK  = os.path.dirname(SRC)                       # /root/work
@@ -150,13 +151,15 @@ def build_article(w):
             body = body.replace(tag, open(p).read().strip())
     body = re.sub(r'<div class="coverimg">.*?</div>', '', body, flags=re.S)
     body = re.sub(r'__[A-Z0-9]+__', '', body)
+    # A few source fragments end with document tags. Keep the credit inside the page.
+    body = re.sub(r"</body>\s*</html>\s*$", "", body, flags=re.I)
     body = convert(body, slug)
 
     canon = '%s/whitepapers/%s.html' % (SITE, slug)
     jsonld = json.dumps({
         "@context": "https://schema.org", "@type": "Article",
         "headline": w['title'], "description": DESC[slug],
-        "author": {"@type": "Person", "name": "Yoram Friedman",
+        "author": {**PERSON,
                    "jobTitle": "Physician and enterprise product leader"},
         "isPartOf": {"@type": "CreativeWorkSeries",
                      "name": "Agentic AI for Product Leaders"},
@@ -167,7 +170,7 @@ def build_article(w):
         title='%s &mdash; Agentic AI for Product Leaders' % esc(w['title']),
         desc=esc(DESC[slug]), canon=canon, ogtype='article',
         ogtitle=esc(w['title']), site=SITE, og='%s/whitepapers/og/%s.jpg' % (SITE, slug),
-        jsonld='<script type="application/ld+json">\n%s\n</script>' % jsonld,
+        jsonld=META + '\n<script type="application/ld+json">\n%s\n</script>' % jsonld,
         css='../book3/styles.css', style=CSS)
 
     # the paper's own "sources and status" note is fine print: it closes the page,
@@ -183,7 +186,7 @@ def build_article(w):
   <div class="wp-eyebrow">Whitepaper &middot; {esc(w['question'])}</div>
   <h1 class="wp-h1">{esc(w['title'])}</h1>
   <div class="wp-sub">{esc(w['subtitle'])}</div>
-  <div class="wp-art-meta">Yoram Friedman, MD &middot; {w['pages']} pages &middot; {figs} figures</div>
+  <div class="wp-art-meta">{AUTHOR} &middot; {w['pages']} pages &middot; {figs} figures</div>
 {stamp_block(slug)}
   <div class="wp-dl">
     <img class="wp-dl-thumb" src="covers/{slug}.jpg" width="800" height="588" alt="">
@@ -196,6 +199,7 @@ def build_article(w):
 {body_main}
 {sources_block(slug)}
 {body_note}
+{SIGNATURE}
 </div>
 """ + FOOT.format(assets='../assets')
     # guards: nothing structural should end up nested inside a numbered block
@@ -214,7 +218,7 @@ def build_landing(papers):
     jsonld = json.dumps({
         "@context": "https://schema.org", "@type": "CollectionPage",
         "name": "Whitepapers", "description": desc, "url": canon,
-        "author": {"@type": "Person", "name": "Yoram Friedman"},
+        "author": PERSON,
         "hasPart": [{"@type": "Article", "name": w['title'],
                      "url": '%s/whitepapers/%s.html' % (SITE, w['slug'])}
                     for w in papers],
@@ -224,7 +228,7 @@ def build_landing(papers):
         desc=esc(desc), canon=canon, ogtype='website',
         ogtitle='Whitepapers &mdash; Agentic AI for Product Leaders', site=SITE,
         og='%s/assets/og-series-wide.jpg' % SITE,
-        jsonld='<script type="application/ld+json">\n%s\n</script>' % jsonld,
+        jsonld=META + '\n<script type="application/ld+json">\n%s\n</script>' % jsonld,
         css='../book3/styles.css', style=CSS)
 
     cards = []
@@ -264,6 +268,7 @@ def build_landing(papers):
     <p>All eight are free. No email, no form. If one is useful, the four books behind them
     are free to read online as well.</p>
   </div>
+""" + SIGNATURE + """
 </div>
 """ + FOOT.format(assets='../assets')
     open(os.path.join(OUT, 'index.html'), 'w').write(page)

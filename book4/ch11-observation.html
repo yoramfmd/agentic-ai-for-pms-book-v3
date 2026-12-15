@@ -6,6 +6,9 @@
 <title>Chapter 11: You Can&#x27;t Measure What You Didn&#x27;t Design &mdash; Why Agentic AI Products Fail</title>
 <meta name="description" content="Picture a Thursday afternoon. A supplier calls your procurement team: she has been getting order confirmations all week and wants to check the delivery schedule">
 <link rel="canonical" href="https://agenticaiproductmanagement.com/book4/ch11-observation.html">
+<meta name="author" content="Yoram Friedman, MD">
+<link rel="stylesheet" href="../assets/author.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Chapter 11: You Can't Measure What You Didn't Design", "url": "https://agenticaiproductmanagement.com/book4/ch11-observation.html", "author": {"@type": "Person", "@id": "https://yoramfriedman.com/#person", "name": "Yoram Friedman", "honorificSuffix": "MD", "url": "https://yoramfriedman.com/"}, "isPartOf": {"@type": "Book", "@id": "https://agenticaiproductmanagement.com/book4/#book", "url": "https://agenticaiproductmanagement.com/book4/"}}</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="The Agentic AI Series">
 <meta property="og:title" content="Chapter 11: You Can&#x27;t Measure What You Didn&#x27;t Design">
@@ -126,6 +129,16 @@
     <p>Here is the reversal that agentic products force on teams trained on SaaS instrumentation. In SaaS you design the product and instrument it afterward. Here the metric is the design requirement stated in advance. You design the approval moment <em>because</em> you need to measure override frequency. You design the recovery workflow <em>because</em> rollback time has to become a sprint target. You design the audit surface <em>because</em> traceability is a product commitment. So when a team cannot produce override frequency, the override surface was never made legible; when they cannot produce rollback time, recovery was never treated as a surface; when they cannot draw a calibration curve, confidence was never exposed in measurable form. The absence of the metric is not a data-infrastructure problem to be fixed later. It is proof that the corresponding phase of the lifecycle was never built, which is exactly why the instruments belong in the design brief and not the postmortem.</p>
     <p>Scale makes the stakes literal. A large enterprise assistant deployment can field on the order of half a million questions a working day, which is what these systems look like when they work, and at that volume a one-percent unintended-action rate is five thousand unintended actions a day. The same rate at two hundred interactions a day is two. The instruments are scale-dependent, so the thresholds have to be modeled for the volume you will actually hit, not the pilot, and the review has to be sampling-based and exception-escalated, because any observation design that assumes a human reads every output assumes a workforce you do not have.</p>
     <p>The lifecycle management is yours. Not the launch, the loop. Engineering builds the instrumentation; you define what to instrument, why each reading matters to the next release, and what threshold trips an action, set before the incident, because setting it after is deciding under pressure. So pick one deployed agent and write the threshold for each of the six instruments. The one whose breach should page someone tonight is the one you most need to have designed before tonight, and if you cannot produce one of the six at all, you have just found the surface you shipped without.</p>
+<div class="yf-signature">
+  <div class="yf-name"><a rel="author" href="https://yoramfriedman.com/">Yoram Friedman, MD</a></div>
+  <div>Physician, product leader and author of the Agentic AI Series</div>
+  <div class="yf-reading-links">
+    <a href="https://yoramfriedman.com/">yoramfriedman.com</a>
+    <a href="https://data-decisions-and-clinics.com/">Articles</a>
+    <a href="https://agenticaiproductmanagement.com/">Books</a>
+    <a href="https://www.linkedin.com/in/yoramf/">LinkedIn</a>
+  </div>
+</div>
   <div class="chapter-nav"><a class="prev" href="ch10-guardrails.html">Operational Guardrails</a><a class="next" href="ch12-record-complete.html">The Record Is Complete. The Picture Is Wrong.</a></div>
     </div>
   </div>

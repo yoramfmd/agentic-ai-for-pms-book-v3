@@ -18,6 +18,7 @@ from __future__ import annotations
 import re, html, shutil
 from pathlib import Path
 
+from _author import SIGNATURE, metadata
 from _bookpaths import skills_source  # single source of truth for where sources live
 
 HERE        = Path(__file__).resolve().parent
@@ -289,6 +290,7 @@ def page_shell(skill_slug: str, eyebrow: str, color: str, title: str, descriptio
 <title>{html.escape(title)} &mdash; {SITE_TITLE}</title>
 <meta name="description" content="{desc_meta}">
 <link rel="canonical" href="{CANON}{skill_slug}.html">
+{metadata("TechArticle", title, CANON + skill_slug + ".html")}
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="The Agentic AI Series">
 <meta property="og:title" content="{html.escape(title)}">
@@ -353,6 +355,7 @@ def page_shell(skill_slug: str, eyebrow: str, color: str, title: str, descriptio
         </div>
       </div>
 {design_example}{body_html}
+{SIGNATURE}
     </div>
   </div>
 </div>
