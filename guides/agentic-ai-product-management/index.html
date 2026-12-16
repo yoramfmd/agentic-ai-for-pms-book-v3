@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is agentic AI product management? | Yoram Friedman, MD</title>
+<meta name="author" content="Yoram Friedman, MD">
+<meta name="description" content="Decide whether an AI agent should ship a replacement. Try three versions of a lost parcel case, then trace the product decisions through five books by Yoram Friedman, MD.">
+<link rel="canonical" href="https://agenticaiproductmanagement.com/guides/agentic-ai-product-management/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What is agentic AI product management?">
+<meta property="og:description" content="Decide whether an AI agent should ship a replacement. Try three versions of a lost parcel case, then trace the product decisions through five books by Yoram Friedman, MD.">
+<meta property="og:url" content="https://agenticaiproductmanagement.com/guides/agentic-ai-product-management/">
+<meta property="og:image" content="https://agenticaiproductmanagement.com/assets/og-series-wide.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/catalogue/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/catalogue/modernist.css">
+<link rel="stylesheet" href="guide.css">
+<link rel="icon" href="../../assets/catalogue/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What is agentic AI product management?", "description": "Decide whether an AI agent should ship a replacement. Try three versions of a lost parcel case, then trace the product decisions through five books by Yoram Friedman, MD.", "url": "https://agenticaiproductmanagement.com/guides/agentic-ai-product-management/", "mainEntityOfPage": "https://agenticaiproductmanagement.com/guides/agentic-ai-product-management/", "inLanguage": "en", "author": {"@id": "https://yoramfriedman.com/#person", "@type": "Person", "name": "Yoram Friedman", "honorificSuffix": "MD", "url": "https://yoramfriedman.com/"}, "isPartOf": {"@type": "WebSite", "name": "The Agentic AI Series", "url": "https://agenticaiproductmanagement.com/"}}</script>
+<script defer src="../../assets/analytics.js" data-umami-id="6701185a-719e-4b6f-baaf-dcd504ef6b1a" data-site-analytics="umami-v2"></script>
+<script defer src="guide.js"></script>
+</head>
+<body class="book-site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell topbar series-nav">
+  <a class="brand" href="../../#top">The Agentic AI Series<span>by Yoram Friedman</span></a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="../../#catalogue">Books</a>
+    <a href="../../#resources">Resources</a>
+    <a href="../../#author" class="desktop-nav">Author</a>
+    <a class="publication" href="https://data-decisions-and-clinics.com/">Data, Decisions and Clinics <span aria-hidden="true">↗</span></a>
+  </nav>
+  <a class="start-reading" href="../../book3/preface.html">Start reading</a>
+</header>
+<main id="main" class="shell guide">
+<section class="lead">
+  <div class="intro">
+    <p class="kicker red">Field guide &nbsp; / &nbsp; Product decisions</p>
+    <h1>What is agentic AI product management<span>?</span></h1>
+    <p class="definition">Agentic AI product management is the work of deciding what a software agent may do on someone’s behalf, how it earns that authority and who steps in when it gets a decision wrong.</p>
+    <p class="credit">By <a rel="author" href="https://yoramfriedman.com/">Yoram Friedman, MD</a> &nbsp; · &nbsp; 5 min</p>
+  </div>
+  <div class="case">
+    <div class="case-bar"><span class="kicker">Fictional case</span><span class="kicker">Order 042</span></div>
+    <h2>Send another lamp?</h2>
+    <p class="voice">“The tracking hasn’t moved since Monday. I still need the lamp. Can you send another one?”</p>
+    <p class="policy"><strong>Store policy</strong> &nbsp; An agent may send one replacement to the original address if the carrier confirms a loss. Check an unconfirmed request before retrying. Send conflicts and unresolved cases to a person.</p>
+    <section class="exercise" aria-label="Three order scenarios">
+      <div id="variants" hidden>
+        <div class="variants" role="group" aria-label="Select a case"></div>
+      </div>
+      <div class="scenarios">
+        <div class="scenario" data-name="Lost">
+          <h3>01 / Lost</h3>
+          <dl><dt>09:10</dt><dd>Carrier confirms loss.</dd><dt>09:12</dt><dd>Same address. No replacement on file.</dd></dl>
+          <div class="choices" role="group" aria-label="What should the agent do first?" hidden></div>
+          <details><summary>See the decision</summary><p><strong>Ship once.</strong> The customer asked for a replacement, the carrier confirmed the loss and no replacement is on file. Check the order again at the moment of shipment and record the replacement ID.</p></details>
+        </div>
+        <div class="scenario" data-name="Late scan">
+          <h3>02 / Late scan</h3>
+          <dl><dt>09:10</dt><dd>Carrier confirms loss.</dd><dt>09:12</dt><dd>A new scan says “Delivered.”</dd></dl>
+          <div class="choices" role="group" aria-label="What should the agent do first?" hidden></div>
+          <details><summary>See the decision</summary><p><strong>Hold for review.</strong> A later scan contradicts the loss report. Show the reviewer both timestamps and the customer’s message. A delivery scan alone cannot tell you who received the parcel.</p></details>
+        </div>
+        <div class="scenario" data-name="Timeout">
+          <h3>03 / Timeout</h3>
+          <dl><dt>09:10</dt><dd>Carrier confirms loss. Same address.</dd><dt>09:12</dt><dd>The warehouse timed out after the agent submitted a replacement.</dd></dl>
+          <div class="choices" role="group" aria-label="What should the agent do first?" hidden></div>
+          <details><summary>See the decision</summary><p><strong>Check the order.</strong> A lost response can hide a successful shipment. Look up the original request in the warehouse before doing anything else. If its status is still unknown, hold for review. Never place a second order just to find out.</p></details>
+        </div>
+      </div>
+      <div id="response" role="status" aria-live="polite" aria-atomic="true"></div>
+      <button id="next" type="button" hidden>Next case →</button>
+    </section>
+  </div>
+</section>
+<section class="spread">
+  <div class="side"><p class="kicker red">01 / The decision</p><h2>Where does the product change?</h2></div>
+  <div class="copy">
+    <p>A support copilot can draft a thoughtful apology and suggest a replacement. A person can still catch the mistake before a lamp leaves the warehouse. Give that same software permission to place an order and the warehouse may act before anyone reads the apology.</p>
+    <p>That changes the unit of work. A product manager reviewing a draft can ask whether the message was accurate. A PM reviewing an agent has to follow the request all the way to the loading dock. How many boxes left? Did they go to the right address? Could anyone stop the second one?</p>
+    <h3>Does the store even need an agent?</h3>
+    <p>If the carrier supplies a reliable loss code and the customer clicks “replace,” a simple rule may be enough. An agent becomes useful when someone has to interpret a message like “I’m away until Friday. Please don’t send it yet.” The store can use AI to understand that request and still let the order system enforce the one-replacement limit.</p>
+    <a class="text-link" href="../../book3/ch04-not-every-problem.html" data-umami-event="guide-chapter">Read the decision test in Book 1 →</a>
+  </div>
+</section>
+<section class="spread">
+  <div class="side"><p class="kicker red">02 / The design</p><h2>What has to exist before launch?</h2></div>
+  <div class="copy">
+    <p>Give the team a sentence it can test. <em>One lost parcel can produce at most one replacement, even if the customer asks twice and the warehouse never replies.</em> Now specify what the team must build around the agent.</p>
+    <dl class="artifacts">
+      <dt>Autonomy boundary</dt><dd>Allow a replacement to the original address. Require a person to handle address changes, conflicting scans and unresolved requests.</dd>
+      <dt>Approval moment</dt><dd>Put the customer’s words, both scans and the proposed shipment on one screen. Let the reviewer hold the order and ask a question.</dd>
+      <dt>Audit surface</dt><dd>Keep the carrier event, policy version, decision, request ID and warehouse response together so someone can reconstruct what happened.</dd>
+      <dt>Recovery workflow</dt><dd>Give operations a way to pause automatic orders, find duplicate requests and cancel a second parcel before dispatch. If it already left, assign someone to contact the customer.</dd>
+    </dl>
+    <p>On the hard cases, the person approving the shipment needs enough evidence to disagree. Have a new reviewer explain the conflicting scans with the agent’s recommendation hidden. What can they still catch?</p>
+  </div>
+</section>
+<section class="spread">
+  <div class="side"><p class="kicker red">03 / The release</p><h2>What would earn more autonomy?</h2></div>
+  <div class="copy">
+    <p>The three examples above define expected behavior. They cannot tell you how often the system will make a mistake. Try unseen requests, including a customer who asks twice, a delivery scan that arrives during approval and a warehouse that accepts the order but drops the reply.</p>
+    <h3>Count what happened downstream.</h3>
+    <p>Reconcile each lost parcel with warehouse shipments. A perfect score on the messages can hide two parcels in transit. Track missed replacements and time spent waiting for review alongside duplicates, or a system that holds every order will look unusually good.</p>
+    <div class="memo"><p class="kicker">Example release decision</p><p>Keep individual approval until the warehouse can recognize repeated requests and prevent a second shipment. Then try automatic shipping only for confirmed losses at unchanged addresses. The operations lead pauses the trial on the first duplicate and checks open orders before restarting.</p></div>
+    <p>Try the same judgment in a different setting. A customer owes €4,800 and has asked for a credit. An agent passed all 16 development cases. Should it send the reminder?</p>
+    <a class="text-link" href="https://yoramfriedman.com/reminder-agent/" data-umami-event="guide-reminder">Try the reminder agent case ↗</a>
+  </div>
+</section>
+<section class="spread" id="reading">
+  <div class="side"><p class="kicker red">04 / Further reading</p><h2>Which decision is on your desk?</h2></div>
+  <div class="routes">
+    <a class="route" href="../../book3/ch06-design-behavior.html#four-runtime-design-artifacts" data-umami-event="guide-chapter"><img src="../../assets/catalogue/covers/book-1.jpg" alt="" width="50" height="80" loading="lazy"><span><strong>What should the agent be allowed to do?</strong><small>Book 1 · Design the four controls</small></span><span aria-hidden="true">→</span></a>
+    <a class="route" href="../../book4/ch08-two-hitl.html" data-umami-event="guide-chapter"><img src="../../assets/catalogue/covers/book-2.jpg" alt="" width="50" height="80" loading="lazy"><span><strong>Does every action need approval?</strong><small>Book 2 · Choose when a human intervenes</small></span><span aria-hidden="true">→</span></a>
+    <a class="route" href="../../book5/who-watches-who-stops.html#the-brakes-are-not-the-dashboard" data-umami-event="guide-chapter"><img src="../../assets/catalogue/covers/book-3.jpg" alt="" width="50" height="80" loading="lazy"><span><strong>Who can halt a bad rollout?</strong><small>Book 3 · Give someone authority to stop it</small></span><span aria-hidden="true">→</span></a>
+    <a class="route" href="../../book6/eval-literacy-for-the-gate-owner.html#the-gate-owners-five-questions" data-umami-event="guide-chapter"><img src="../../assets/catalogue/covers/book-4.jpg" alt="" width="50" height="80" loading="lazy"><span><strong>What did a passing test actually prove?</strong><small>Book 4 · Ask five questions before signing off</small></span><span aria-hidden="true">→</span></a>
+    <a class="route" href="../../book7/appendix-climbing.html" data-umami-event="guide-chapter"><img src="../../assets/catalogue/covers/book-5.jpg" alt="" width="50" height="80" loading="lazy"><span><strong>When can supervision replace approval?</strong><small>Book 5 · Compare the five levels of autonomy</small></span><span aria-hidden="true">→</span></a>
+  </div>
+</section>
+</main>
+<footer class="yf-footer" aria-label="Yoram Friedman’s sites">
+  <div class="shell yf-inner">
+    <div class="yf-author">
+      <a rel="author" href="https://yoramfriedman.com/">Yoram Friedman, MD</a>
+      <a href="https://yoramfriedman.com/">yoramfriedman.com</a>
+      <a href="mailto:contact@aiproductexpert.com">contact@aiproductexpert.com</a>
+      <a href="https://www.linkedin.com/in/yoramf/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="yf-group">
+      <strong>Projects</strong>
+      <div class="yf-sites">
+        <a href="https://reasontank.com/">ReasonTank</a>
+        <a href="https://ideationtank.com/">IdeationTank</a>
+        <a href="https://evaltank.com/">EvalTank</a>
+        <a href="https://aiproductexpert.com/">BookAgent</a>
+      </div>
+    </div>
+    <div class="yf-group">
+      <strong>Writing</strong>
+      <a href="https://data-decisions-and-clinics.com/">Data, Decisions and Clinics</a>
+      <a href="https://agenticaiproductmanagement.com/">The Agentic AI Series</a>
+    </div>
+  </div>
+  <p class="shell series-credit">© 2026 Yoram Friedman. All five books free online. Print editions on Amazon.</p>
+</footer>
+</body></html>
