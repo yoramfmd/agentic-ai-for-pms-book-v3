@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Appendix · The eval file, in blank · The Book of Evals</title>
+<meta name="description" content="Twelve templates, in the order a team usually needs them. Most fit on one sheet. A template that will not fit is usually a sign that a decision has not…">
+<link rel="canonical" href="https://agenticaiproductmanagement.com/evals/appendix.html">
+<meta name="author" content="Yoram Friedman, MD">
+<link rel="stylesheet" href="../assets/author.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Appendix · The eval file, in blank", "url": "https://agenticaiproductmanagement.com/evals/appendix.html", "author": {"@type": "Person", "@id": "https://yoramfriedman.com/#person", "name": "Yoram Friedman", "honorificSuffix": "MD", "url": "https://yoramfriedman.com/"}, "isPartOf": {"@type": "Book", "@id": "https://agenticaiproductmanagement.com/evals/#book", "url": "https://agenticaiproductmanagement.com/evals/"}}</script>
+<link rel="stylesheet" href="../assets/catalogue/fonts/fonts.css">
+<link rel="stylesheet" href="reader.css">
+<script defer src="../assets/analytics.js" data-umami-id="6701185a-719e-4b6f-baaf-dcd504ef6b1a" data-site-analytics="umami-v2"></script>
+</head>
+<body>
+<header><a href="../#evals">← The Agentic AI Series</a><strong>The Book of Evals</strong><a href="./">Contents</a><a href="https://a.co/d/0iJbsvWf" rel="noopener" target="_blank">Amazon ↗</a></header>
+<div class="body"><aside><a href="./"><img src="../assets/catalogue/covers/book-of-evals.jpg" alt="The Book of Evals contents" width="132" height="211"></a><nav aria-label="Book contents"><a href="front-matter.html">Copyright and dedication</a><a href="preface.html">Preface · The project that passed everything</a><a href="reading-guide.html">Reading Guide · How to read this book</a><a href="part-one.html">Part One · Why software that acts needs evals</a><a href="chapter-01.html">Chapter 1 · What actually changed: software that acts</a><a href="chapter-02.html">Chapter 2 · The sentence everyone approved</a><a href="chapter-03.html">Chapter 3 · The three who left the room</a><a href="chapter-04.html">Chapter 4 · Four artifacts and the eval set that holds them</a><a href="chapter-05.html">Chapter 5 · Evals are not QA</a><a href="chapter-06.html">Chapter 6 · What an eval is, and is not</a><a href="chapter-07.html">Chapter 7 · When the team hands its own work to an agent</a><a href="part-two.html">Part Two · The eval set, from the first case to retirement</a><a href="chapter-08.html">Chapter 8 · Can this be evaluated at all?</a><a href="chapter-09.html">Chapter 9 · A short spec and the eval set</a><a href="chapter-10.html">Chapter 10 · Making the eval set</a><a href="chapter-11.html">Chapter 11 · Choosing the model and the architecture with evals</a><a href="chapter-12.html">Chapter 12 · Building against the eval set</a><a href="chapter-13.html">Chapter 13 · The gate: what evidence buys a rung</a><a href="chapter-14.html">Chapter 14 · Evals in production</a><a href="chapter-15.html">Chapter 15 · Every move is a deployment</a><a href="chapter-16.html">Chapter 16 · Drift, in the world and in the eval set</a><a href="chapter-17.html">Chapter 17 · Retirement, and who held it</a><a href="chapter-18.html">Chapter 18 · What makes it a dunning agent</a><a href="chapter-19.html">Chapter 19 · What evals cannot hold</a><a href="coda.html">Coda · The argument, and where to start</a><a aria-current="page" href="appendix.html">Appendix · The eval file, in blank</a><a href="notes.html">Notes · Sources by chapter</a><a href="author.html">About the Author</a></nav></aside><main>
+<p class="label">Deep dive / Evaluations</p>
+<h1>Appendix · The eval file, in blank</h1>
+<p>Twelve templates, in the order a team usually needs them. Most fit on one sheet. A template that will not fit is usually a sign that a decision has not been made yet. *How to Read This Book* lists the chapter behind each.</p>
+<h2 id="1-the-human-brief">1. The human brief</h2>
+<p>Short enough for a room to hold while saying yes or no.</p>
+<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Field</th><th>Entry</th></tr></thead><tbody><tr><td>The problem, and the opportunity</td><td></td></tr><tr><td>What will be built, and what deliberately will not</td><td></td></tr><tr><td>The benefit, in the customer's terms (Table 4.1)</td><td></td></tr><tr><td>Who owns the answer, by name</td><td></td></tr><tr><td>What success does not look like</td><td></td></tr><tr><td>The go or no-go, and what happens if the answer is no</td><td></td></tr><tr><td>Open questions the room still owes</td><td></td></tr></tbody></table></div>
+<h2 id="2-the-short-spec">2. The short spec</h2>
+<p>Six decisions, kept inside the executable brief. The full rationale stays in the human brief.</p>
+<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Field</th><th>Entry</th></tr></thead><tbody><tr><td>The purpose, one line, carried from the human brief</td><td></td></tr><tr><td>The few questions the system must answer that have no deterministic answer</td><td></td></tr><tr><td>The objectives, two if possible</td><td></td></tr><tr><td>The exchange rate: which miss costs more, by roughly how much, owner and date</td><td></td></tr><tr><td>The hard rules, marked as rules, and where each is enforced</td><td></td></tr><tr><td>What the cases are graded against, and what they ignore</td><td></td></tr></tbody></table></div>
+<h2 id="3-one-case">3. One case</h2>
+<p>Most of the set's value is in the last four fields.</p>
+<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Field</th><th>Entry</th></tr></thead><tbody><tr><td>Case and family identifier (pairs share a family)</td><td></td></tr><tr><td>Source: observed, real, real-edited or written</td><td></td></tr><tr><td>What the agent sees, and only that</td><td></td></tr><tr><td>Expected outcome, or the set of acceptable actions</td><td></td></tr><tr><td>The reason, in the owner's words</td><td></td></tr><tr><td>Endorsed by, and date</td><td></td></tr><tr><td>Category, and functional or non-functional</td><td></td></tr><tr><td>Severity if missed and nobody caught it</td><td></td></tr></tbody></table></div>
+<h2 id="4-the-category-table">4. The category table</h2>
+<p>Two sheets, with the category repeated in each. Table 10.3 is a filled extract: four of these columns, for six of the job agent's sixteen categories.</p>
+<p>Type is functional or non-functional. Right is an exact answer, an acceptable set, a rubric, an end state or a wall. Checker is a code check, a person or a calibrated judge. Rule-holder is the one person who settles what a case in that category means.</p>
+<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Category</th><th>Type</th><th>Right</th><th>Checker</th><th>Rule-holder</th></tr></thead><tbody></tbody></table></div>
+<p>Stage is the first stage that must decide the category correctly. Bar (cases) is the bar and the number of cases behind it. Portion is development or protected. Job is floor, a result you expect to hold, or frontier, a result you expect to move.</p>
+<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Category</th><th>Stage</th><th>Bar (cases)</th><th>Portion</th><th>Job</th><th>Sources</th></tr></thead><tbody></tbody></table></div>
+<h2 id="5-decision-record-for-a-comparison">5. Decision record for a comparison</h2>
+<p>One question, one variable.</p>
+<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Field</th><th>Entry</th></tr></thead><tbody><tr><td>The question, as a product decision</td><td></td></tr><tr><td>The candidates</td><td></td></tr><tr><td>What was held constant</td><td></td></tr><tr><td>Result by category, with cost per case</td><td></td></tr><tr><td>What was deliberately not tested, and why</td><td></td></tr><tr><td>Decision, and who made it</td><td></td></tr></tbody></table></div>
+<h2 id="6-a-gate">6. A gate</h2>
+<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Field</th><th>Entry</th></tr></thead><tbody><tr><td>The task, and what the agent may do without approval (the rung requested)</td><td></td></tr><tr><td>The declared consequence of being wrong, and who absorbs it</td><td></td></tr><tr><td>The bar for each category, declared before the run, and who owns it</td><td></td></tr><tr><td>Rates by category, with their uncertainty and the worst slice</td><td></td></tr><tr><td>Which mistake costs more, and by how much (the exchange rate applied)</td><td></td></tr><tr><td>Share of the real work the scope covers</td><td></td></tr><tr><td>Evidence that supervision is working, for any rung that relies on it</td><td></td></tr><tr><td>Rung granted, conditions, and who signed</td><td></td></tr></tbody></table></div>
+<h2 id="7-before-sign-off">7. Before sign-off</h2>
+<p>Anything that cannot be produced is a gap signed in writing, not a box left unticked.</p>
+<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Item</th><th>Entry</th></tr></thead><tbody><tr><td>End-to-end pass rate across at least ten runs, or a stopping rule chosen in advance, with the worst slice</td><td></td></tr><tr><td>State validation for every action that changes something</td><td></td></tr><tr><td>Judge calibration against human labels in both directions, with the threshold set in advance</td><td></td></tr><tr><td>The coverage statement: scenarios knowingly not tested</td><td></td></tr><tr><td>Model version policy, and a rollback that has been rehearsed</td><td></td></tr></tbody></table></div>
+<h2 id="8-the-fingerprint">8. The fingerprint</h2>
+<p>The fingerprint records the cases, model, settings and other conditions behind one score. Compare a score only with the last run whose fingerprint matches in every field except the one change being tested.</p>
+<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Field</th><th>Entry</th></tr></thead><tbody><tr><td>Eval set content hash, and which portion or tier</td><td></td></tr><tr><td>Rubric hash</td><td></td></tr><tr><td>Exact model version, never a family name</td><td></td></tr><tr><td>Inference settings: temperature, reasoning mode, schema enforcement</td><td></td></tr><tr><td>Prompt or brief hash</td><td></td></tr><tr><td>Rules and application or harness version</td><td></td></tr><tr><td>Data or retrieval snapshot</td><td></td></tr><tr><td>Run count and seed</td><td></td></tr><tr><td>Judge model and its settings, if a judge grades</td><td></td></tr></tbody></table></div>
+<p>Note on the run, not compared: the date.</p>
+<h2 id="9-a-change">9. A change</h2>
+<p>Table 15.2 is an illustrative collections record; Table 15.3 is the job agent's own.</p>
+<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Field</th><th>Entry</th></tr></thead><tbody><tr><td>Date, and what moved</td><td></td></tr><tr><td>Why</td><td></td></tr><tr><td>Fingerprint before and after: the one field meant to differ</td><td></td></tr><tr><td>Result on the small set, the fixed hundred development cases, and cost per case</td><td></td></tr><tr><td>Decision, and who proposed, graded and ran it</td><td></td></tr></tbody></table></div>
+<h2 id="10-the-drift-rule">10. The drift rule</h2>
+<p>Written before production, not after the first surprise.</p>
+<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Field</th><th>Entry</th></tr></thead><tbody><tr><td>The production signal, and who scores it</td><td></td></tr><tr><td>How many items each reading rests on, and what that sample can resolve</td><td></td></tr><tr><td>The trigger, as a number and a count of consecutive readings</td><td></td></tr><tr><td>What the trigger orders: which set runs, and who reads the result</td><td></td></tr><tr><td>The sample of what was not shown, and how often it is drawn</td><td></td></tr><tr><td>When will we replace the cases kept out of tuning: after how many decisions, or how long?</td><td></td></tr></tbody></table></div>
+<h2 id="11-seeded-errors">11. Seeded errors</h2>
+<p>A test of the reviewers, separate from the agent's score. Evidence about supervision, not proof of it.</p>
+<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Field</th><th>Entry</th></tr></thead><tbody><tr><td>What the probes measure, and for which reviewers</td><td></td></tr><tr><td>Share of items seeded, and the category they belong to</td><td></td></tr><tr><td>What intercepts a planted item so it can never reach a customer</td><td></td></tr><tr><td>How the probes are made to look like ordinary work</td><td></td></tr><tr><td>Who has agreed to the practice, including any works council or equivalent</td><td></td></tr><tr><td>How catch rates are reported, and to whom</td><td></td></tr></tbody></table></div>
+<h2 id="12-the-handover">12. The handover</h2>
+<p>Hand over these five items and name the next owner. The test is whether somebody could rebuild the judgment without talking to anyone who worked on it.</p>
+<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Field</th><th>Entry</th></tr></thead><tbody><tr><td>The human brief and the executable brief, with its short spec, current versions</td><td></td></tr><tr><td>The set, with provenance and content hashes</td><td></td></tr><tr><td>The decision record, including the null results</td><td></td></tr><tr><td>The change log</td><td></td></tr><tr><td>The open gaps, written down as gaps</td><td></td></tr><tr><td>Who owns the answer next</td><td></td></tr></tbody></table></div>
+<hr>
+<nav class="turn" aria-label="Chapter navigation"><a href="coda.html">← Coda · The argument, and where to start</a><a href="notes.html">Notes · Sources by chapter →</a></nav>
+<div class="yf-signature">
+  <div class="yf-name"><a rel="author" href="https://yoramfriedman.com/">Yoram Friedman, MD</a></div>
+  <div>Physician, product leader and author of the Agentic AI Series</div>
+  <div class="yf-reading-links">
+    <a href="https://yoramfriedman.com/">yoramfriedman.com</a>
+    <a href="https://data-decisions-and-clinics.com/">Articles</a>
+    <a href="https://agenticaiproductmanagement.com/">Books</a>
+    <a href="https://www.linkedin.com/in/yoramf/">LinkedIn</a>
+  </div>
+</div>
+</main></div>
+<footer><a rel="author" href="https://yoramfriedman.com/">Yoram Friedman, MD</a><span>First edition · 2027</span><a href="../#evals">Return to the series</a></footer>
+</body>
+</html>

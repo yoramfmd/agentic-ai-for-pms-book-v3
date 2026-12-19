@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preface · The project that passed everything · The Book of Evals</title>
+<meta name="description" content="For most of my career the distance between an idea and a working version of it was measured in weeks.">
+<link rel="canonical" href="https://agenticaiproductmanagement.com/evals/preface.html">
+<meta name="author" content="Yoram Friedman, MD">
+<link rel="stylesheet" href="../assets/author.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Preface · The project that passed everything", "url": "https://agenticaiproductmanagement.com/evals/preface.html", "author": {"@type": "Person", "@id": "https://yoramfriedman.com/#person", "name": "Yoram Friedman", "honorificSuffix": "MD", "url": "https://yoramfriedman.com/"}, "isPartOf": {"@type": "Book", "@id": "https://agenticaiproductmanagement.com/evals/#book", "url": "https://agenticaiproductmanagement.com/evals/"}}</script>
+<link rel="stylesheet" href="../assets/catalogue/fonts/fonts.css">
+<link rel="stylesheet" href="reader.css">
+<script defer src="../assets/analytics.js" data-umami-id="6701185a-719e-4b6f-baaf-dcd504ef6b1a" data-site-analytics="umami-v2"></script>
+</head>
+<body>
+<header><a href="../#evals">← The Agentic AI Series</a><strong>The Book of Evals</strong><a href="./">Contents</a><a href="https://a.co/d/0iJbsvWf" rel="noopener" target="_blank">Amazon ↗</a></header>
+<div class="body"><aside><a href="./"><img src="../assets/catalogue/covers/book-of-evals.jpg" alt="The Book of Evals contents" width="132" height="211"></a><nav aria-label="Book contents"><a href="front-matter.html">Copyright and dedication</a><a aria-current="page" href="preface.html">Preface · The project that passed everything</a><a href="reading-guide.html">Reading Guide · How to read this book</a><a href="part-one.html">Part One · Why software that acts needs evals</a><a href="chapter-01.html">Chapter 1 · What actually changed: software that acts</a><a href="chapter-02.html">Chapter 2 · The sentence everyone approved</a><a href="chapter-03.html">Chapter 3 · The three who left the room</a><a href="chapter-04.html">Chapter 4 · Four artifacts and the eval set that holds them</a><a href="chapter-05.html">Chapter 5 · Evals are not QA</a><a href="chapter-06.html">Chapter 6 · What an eval is, and is not</a><a href="chapter-07.html">Chapter 7 · When the team hands its own work to an agent</a><a href="part-two.html">Part Two · The eval set, from the first case to retirement</a><a href="chapter-08.html">Chapter 8 · Can this be evaluated at all?</a><a href="chapter-09.html">Chapter 9 · A short spec and the eval set</a><a href="chapter-10.html">Chapter 10 · Making the eval set</a><a href="chapter-11.html">Chapter 11 · Choosing the model and the architecture with evals</a><a href="chapter-12.html">Chapter 12 · Building against the eval set</a><a href="chapter-13.html">Chapter 13 · The gate: what evidence buys a rung</a><a href="chapter-14.html">Chapter 14 · Evals in production</a><a href="chapter-15.html">Chapter 15 · Every move is a deployment</a><a href="chapter-16.html">Chapter 16 · Drift, in the world and in the eval set</a><a href="chapter-17.html">Chapter 17 · Retirement, and who held it</a><a href="chapter-18.html">Chapter 18 · What makes it a dunning agent</a><a href="chapter-19.html">Chapter 19 · What evals cannot hold</a><a href="coda.html">Coda · The argument, and where to start</a><a href="appendix.html">Appendix · The eval file, in blank</a><a href="notes.html">Notes · Sources by chapter</a><a href="author.html">About the Author</a></nav></aside><main>
+<p class="label">Deep dive / Evaluations</p>
+<h1>Preface · The project that passed everything</h1>
+<p>For most of my career the distance between an idea and a working version of it was measured in weeks.</p>
+<p>It is now measured in minutes, and I do not think the people living through this change have quite absorbed what it does to us. I describe a feature in a sentence and the code exists before I finish my coffee. I asked for a three-pane supervisory interface one evening and clicked through a working prototype the same night. Thirteen commits landed in a single day that week. No sprint, no ticket, no estimate, no standup. Me, describing, and the machine, building.</p>
+<p>I have spent fifteen years in large product organizations and I have never enjoyed the work more. Anyone who tells you this is not thrilling has not done it.</p>
+<hr>
+<p>Which is why I wanted to stop writing about it and build something.</p>
+<p>There is a particular discomfort in teaching a discipline from the outside, so I tend to build real systems myself, end to end. Not a demonstration, not a definition, not just the product spec. Something that runs every day, makes decisions nobody reviews one at a time, and is used by a person who would notice if it was wrong.</p>
+<p>My last project was for someone close to me, looking for his next role. He is good at what he does and he wanted something better than what he had, which is a position most of us recognize.</p>
+<p>He learned quickly that looking for a job properly is a full-time job, and he already had one. The postings arrive in the hundreds. Most of them are not for him, and finding that out means reading the whole description, because the title misleads in both directions. Done properly it is several hours a day. Done in the evenings, after work, it becomes skimming, and skimming is how you miss the one that mattered.</p>
+<p>What he needed was not a better search box. He needed something that could skim through hundreds of job postings and hand him the few worth reading, every day, without getting tired.</p>
+<p>Building him one seemed like a good use of a few evenings.</p>
+<hr>
+<p>I want to be honest that this was not a case study when it started. It was a favor for somebody close to me, built in evenings, carrying the specific anxiety that attends work you have promised to someone who trusts you with an important task. Ship a weak recommendation engine to him and he spends a Tuesday on something that was never going to want him, or never sees the role he would have loved, and he does not know, and neither do I.</p>
+<p>That anxiety produced the project's first specification. Two sentences and a ratio. Never miss a good job that suits him. Do not bury him in the ones that do not. And missing a good opportunity is about ten times worse than showing him one that is not, because one of those costs an afternoon and the other costs a door he never knew was open.</p>
+<p>Where that ten to one ratio came from is less scientific than you would like. A declared ratio is a preference, not a measurement.</p>
+<hr>
+<p>At some point in October the project stopped working.</p>
+<p>I cannot tell you which day. Nothing crashed, nothing paged me, no log filled with red. The daily run completed. The dashboard was the same shade of green it had been the day before. I opened the list of job recommendations it had produced that morning and read it the way I had read it every morning for weeks, and somewhere around the fourth item I understood that I no longer knew what the system was doing, or why, or when it had stopped doing the thing I built it for.</p>
+<p>What stayed with me is not that it broke. Software breaks. It is that it had been broken for some number of days I could not establish, and in every one of those days it had handed somebody a wrong list with my name on it, and he had been reading that list as information.</p>
+<p>When I went looking for the cause there was no single one to find. Mail arrived late. Sources went quiet. Roles stalled halfway through the pipeline, and the ones that reached the list were in the wrong cities and the wrong fields. Every fix along the way had passed its own tests. There were a few hundred postings he had already marked yes or no, and in September they had settled a technology choice that significantly improved the accuracy of its recommendations. But they only checked one step inside the pipeline. Nothing checked the final list he received, nothing ran on a schedule, and nothing had ever measured whether the list was still worth reading.</p>
+<hr>
+<p>By then I had merged several hundred pull requests into that project, and the number tells most of the story. It does not mean I wrote them. It means I approved them, and for most of them approval consisted of reading a summary written by the agent that had made the change, agreeing that it sounded correct, and clicking a button.</p>
+<p>Somewhere in there I stopped clicking the button. I handed that job to an agent too, and I did it deliberately, in writing, with a list of protected files that I kept back. The decision was reasonable on the day. It is still the decision I would reverse.</p>
+<p>I should say plainly what I am and what I am not. I am a product manager with a medical degree and fifteen years in enterprise software. I am not an engineer. I do not have the habits an engineer has, the ones that are invisible to whoever holds them and load-bearing for everyone downstream. Change one thing. Run the tests. Read the diff. Keep the blast radius small enough that you can still find the blast.</p>
+<p>An engineer reading that paragraph already knows how the story ends and is composing a generous sentence about why we have engineers. It is the right objection, and it holds until the engineer hands the work to an agent too.</p>
+<hr>
+<p>I was not alone in there, either. Two frontier models worked on that project with me, and a third reviewed it, and between them they built rules, reviews and checklists I would have been proud to present anywhere. None of them ever said stop.</p>
+<hr>
+<p>I rebuilt the project in October around an eval set, and the eval set is what this book is about.</p>
+<p>It is not a new idea. It is a fixed list of real cases, situations the agent might actually meet, each with its answer agreed before anything was built, that the agent is graded against, again and again. Sixteen categories, about two thousand cases. The ordinary ones, the awful ones, and the ones where the correct behavior is to stop and ask a person. It has its own budget line, which I expected to resent and do not, because I have now paid the other price and I know what it is.</p>
+<p>What it buys is not confidence. It is narrower and more useful than that. When the number of good jobs that reach his list moves, I can tell you what moved it.</p>
+<p>After hundreds of hours with language models and generative AI projects, I would put one thing above the rest: a set like that is the only reliable way I know to find out whether an agent behaves the way you want it to. Prompts and tools shape what the agent is likely to do. Only the cases show what it does. That JobAgent project, the job agent from here on, runs through the rest of this book as a working example, gaps included, and it is now being prepared to serve more people than the one it was built for. Its eval file, which describes what the set checks, appears a page at a time.</p>
+<p>Most of what follows comes from real projects, this one and others like it. The exception is the collections company that recurs through the book: an illustrative composite, with illustrative rather than reported numbers. Where other examples are enriched or combined to make them easier to follow, their numbers are illustrative too. Work by others is cited as such. I have five books out on how to build systems that act on their own, the <em>Agentic AI for Product Leaders</em> series, and when this book says the earlier books or this series, those are the ones it means.</p>
+<hr>
+<p>The product manager's way to control the code is the evals. Not the pull request, not the architecture diagram, not a seat at the standup. It is the only one on that list that holds a system to account without anybody reading its code, and the only one that still works when the code is written by an agent you cannot ask what it meant.</p>
+<hr>
+<p>A word about who this is for.</p>
+<p>Not people who build agents for a living, though I hope they find it useful. It is for whoever will be asked to sign off on one. The product manager, the clinical lead, the operations director, the founder who now has three systems acting on her behalf and no way to tell whether any of them is doing what she believes it is doing. You do not need to read code. You do need to ask the team for the eval set and its results, because the alternative is trusting a system to grade its own work, and I have watched that produce a green dashboard over a broken product for an unknown number of days.</p>
+<p>None of this is an argument for slowing down. I would not give up the speed and I do not think you should either. It is an argument that the thing which used to protect us was never the process. It was the friction inside the process, and the friction is gone, and something has to be put in its place on purpose.</p>
+<p>He found the job he wanted, by the way. I have since shared the agent with a few other people, and they still tell me when it is wrong, which is the most valuable instrument in the whole system and the one I did not build.</p>
+<hr>
+<nav class="turn" aria-label="Chapter navigation"><a href="front-matter.html">← Copyright and dedication</a><a href="reading-guide.html">Reading Guide · How to read this book →</a></nav>
+<div class="yf-signature">
+  <div class="yf-name"><a rel="author" href="https://yoramfriedman.com/">Yoram Friedman, MD</a></div>
+  <div>Physician, product leader and author of the Agentic AI Series</div>
+  <div class="yf-reading-links">
+    <a href="https://yoramfriedman.com/">yoramfriedman.com</a>
+    <a href="https://data-decisions-and-clinics.com/">Articles</a>
+    <a href="https://agenticaiproductmanagement.com/">Books</a>
+    <a href="https://www.linkedin.com/in/yoramf/">LinkedIn</a>
+  </div>
+</div>
+</main></div>
+<footer><a rel="author" href="https://yoramfriedman.com/">Yoram Friedman, MD</a><span>First edition · 2027</span><a href="../#evals">Return to the series</a></footer>
+</body>
+</html>

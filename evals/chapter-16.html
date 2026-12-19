@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 16 · Drift, in the world and in the eval set · The Book of Evals</title>
+<meta name="description" content="The eval set is a fixed list of real cases, each with its agreed answer, that the agent is graded against. It has been held constant for four quarters,…">
+<link rel="canonical" href="https://agenticaiproductmanagement.com/evals/chapter-16.html">
+<meta name="author" content="Yoram Friedman, MD">
+<link rel="stylesheet" href="../assets/author.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Chapter 16 · Drift, in the world and in the eval set", "url": "https://agenticaiproductmanagement.com/evals/chapter-16.html", "author": {"@type": "Person", "@id": "https://yoramfriedman.com/#person", "name": "Yoram Friedman", "honorificSuffix": "MD", "url": "https://yoramfriedman.com/"}, "isPartOf": {"@type": "Book", "@id": "https://agenticaiproductmanagement.com/evals/#book", "url": "https://agenticaiproductmanagement.com/evals/"}}</script>
+<link rel="stylesheet" href="../assets/catalogue/fonts/fonts.css">
+<link rel="stylesheet" href="reader.css">
+<script defer src="../assets/analytics.js" data-umami-id="6701185a-719e-4b6f-baaf-dcd504ef6b1a" data-site-analytics="umami-v2"></script>
+</head>
+<body>
+<header><a href="../#evals">← The Agentic AI Series</a><strong>The Book of Evals</strong><a href="./">Contents</a><a href="https://a.co/d/0iJbsvWf" rel="noopener" target="_blank">Amazon ↗</a></header>
+<div class="body"><aside><a href="./"><img src="../assets/catalogue/covers/book-of-evals.jpg" alt="The Book of Evals contents" width="132" height="211"></a><nav aria-label="Book contents"><a href="front-matter.html">Copyright and dedication</a><a href="preface.html">Preface · The project that passed everything</a><a href="reading-guide.html">Reading Guide · How to read this book</a><a href="part-one.html">Part One · Why software that acts needs evals</a><a href="chapter-01.html">Chapter 1 · What actually changed: software that acts</a><a href="chapter-02.html">Chapter 2 · The sentence everyone approved</a><a href="chapter-03.html">Chapter 3 · The three who left the room</a><a href="chapter-04.html">Chapter 4 · Four artifacts and the eval set that holds them</a><a href="chapter-05.html">Chapter 5 · Evals are not QA</a><a href="chapter-06.html">Chapter 6 · What an eval is, and is not</a><a href="chapter-07.html">Chapter 7 · When the team hands its own work to an agent</a><a href="part-two.html">Part Two · The eval set, from the first case to retirement</a><a href="chapter-08.html">Chapter 8 · Can this be evaluated at all?</a><a href="chapter-09.html">Chapter 9 · A short spec and the eval set</a><a href="chapter-10.html">Chapter 10 · Making the eval set</a><a href="chapter-11.html">Chapter 11 · Choosing the model and the architecture with evals</a><a href="chapter-12.html">Chapter 12 · Building against the eval set</a><a href="chapter-13.html">Chapter 13 · The gate: what evidence buys a rung</a><a href="chapter-14.html">Chapter 14 · Evals in production</a><a href="chapter-15.html">Chapter 15 · Every move is a deployment</a><a aria-current="page" href="chapter-16.html">Chapter 16 · Drift, in the world and in the eval set</a><a href="chapter-17.html">Chapter 17 · Retirement, and who held it</a><a href="chapter-18.html">Chapter 18 · What makes it a dunning agent</a><a href="chapter-19.html">Chapter 19 · What evals cannot hold</a><a href="coda.html">Coda · The argument, and where to start</a><a href="appendix.html">Appendix · The eval file, in blank</a><a href="notes.html">Notes · Sources by chapter</a><a href="author.html">About the Author</a></nav></aside><main>
+<p class="label">Deep dive / Evaluations</p>
+<h1>Chapter 16 · Drift, in the world and in the eval set</h1>
+<p>The eval set is a fixed list of real cases, each with its agreed answer, that the agent is graded against. It has been held constant for four quarters, which is what every chapter so far has insisted on. That constancy has an expiry date, and it expires in two ways.</p>
+<p><strong>The world moves under a set that is standing still.</strong> The cases still describe situations; the situations stopped arriving. Scores hold and the product gets worse.</p>
+<p><strong>The set stops being hard.</strong> Everything passes, which the team reads as maturity, and the set has quietly stopped discriminating. Scores rise and prove nothing.</p>
+<p>The two look alike in a readout and have opposite remedies.</p>
+<hr>
+<h2 id="a-rising-score-is-a-question-not-a-result">A rising score is a question, not a result</h2>
+<p>A dropping score gets investigated automatically; everybody is motivated. A rising score gets reported, though it has four explanations and they are not equally good:</p>
+<ul><li>the product improved</li><li>the eval set got easier</li><li>the team fit the eval set by tuning against it</li><li>the population got easier</li></ul>
+<p>The fingerprint, the record of exactly which model, prompt, settings and set version produced a score, is what separates them (Chapter <a href="chapter-15.html">15</a>). If the set hash moved, the eval set changed. If the model version moved, the system changed. If neither moved and a score on the fixed set moved anyway, the first suspects are run-to-run variation, which is larger than most teams expect, and anything the fingerprint failed to record. If a production score moved and the fixed set did not, the population is the first suspect, and that is the world moving.</p>
+<p>Only the cases kept out of tuning can tell a real improvement from a team that learned the test. That is the protected portion's job: cases never tuned against, run only when a decision is made. A project with no protected portion cannot answer the most important question about its own good news.</p>
+<hr>
+<h2 id="the-world-moving">The world moving</h2>
+<p>This is the first failure: the set passing while what people experience gets worse.</p>
+<p>The world moves in specific, mundane ways, and they need names because the generic word <em>drift</em> invites teams to look for something exotic.</p>
+<p><strong>The input population changes.</strong> A new source of documents starts arriving in a different format. A seasonal pattern shifts. An upstream team changes a field's semantics without telling anybody. The cases in your set were drawn from last year's mix. First check: compare what arrives now with what the cases were drawn from.</p>
+<p><strong>The business changes its mind.</strong> A threshold moves, a policy is revised, a product line is discontinued. The expected answers in your set are correct records of a judgment nobody holds anymore. This is the most common form and the one least often diagnosed, because it does not look like drift; it looks like the eval set being wrong. First check: ask the domain expert whether the stored answers are still the answers.</p>
+<p><strong>The model underneath changes.</strong> A model move is a deployment, and this one happens without anybody deploying. First check: the resolved model version recorded in the fingerprint.</p>
+<p><strong>The supervisors change.</strong> Not the system: the people. A new reviewer with different tolerances, or the same reviewer with automation complacency setting in, checking less because the system is usually right. The product's behavior is unchanged and its effective behavior, which includes the human, is not. First check: whether reviewers still catch the errors planted in their queue.</p>
+<p>When the population or the business has moved, the remedy is to change the set, deliberately, as a dated entry in the change log. Add the cases that represent what now arrives. Re-endorse the expected answers with the domain expert, with a new date. And keep the old version, because a year later somebody will need to know whether the behavior changed or the expectation did.</p>
+<hr>
+<h2 id="the-set-stopping-being-hard">The set stopping being hard</h2>
+<p>The second failure runs the other way and it is more insidious, because its symptom is a number going up.</p>
+<p>An eval set does two jobs, and the field already has names for them. Capability cases ask how good the system can get. They are supposed to saturate, meaning every case eventually passes, and when they do they have done their job and need to be made harder. Regression cases ask whether anything broke. They are supposed to stay green, and when everything passes that is the desired state; making them harder would be vandalism.</p>
+<p>Most teams run one set for both jobs and then cannot read it. An all-pass result may mean the product did get better, or that the hard cases were removed as flaky, or that the team has been iterating against the set for six months and has fit it, or that the cases used to be hard for a reason that no longer applies. Record the job per category: this category is a floor you expect to hold, that one is a frontier you expect to move.</p>
+<p>The frontier moves in a recognizable way. One clinical documentation team describes it from its own early history: clinicians first complained that problems were missing from the assessment and plan; once that was fixed, the complaints shifted to the order the problems were listed in, which differs by specialty. The first complaint was about correctness and the second about preference, and the second only became audible once the first was solved. As the product improves, the goalposts move, and a capability category that has saturated is usually telling you what the next one should be.</p>
+<h3 id="growing-the-set-is-not-growing-the-specification">Growing the set is not growing the specification</h3>
+<p>When the set stops discriminating, the obvious move is to add cases. That is often right. But an eval set that grows every quarter by absorbing whatever production produced, with each new case endorsed by whoever was available, is a specification being rewritten by accretion, and nobody ever approved the new version.</p>
+<p>When you add cases, check whether they still serve the written purpose. If the set grows and the briefs do not, ask whether the product's purpose changed without anybody deciding it. Sometimes it did and the briefs need updating, which is a conversation in a room. Sometimes it did not and the new cases encode a drift in the team's attention rather than a change in the product.</p>
+<h3 id="constant-and-growing-at-the-same-time">Constant and growing, at the same time</h3>
+<p>One clinical AI team objects that no static set of evaluations can cover the growing range of quality dimensions it and its clinicians keep identifying. The answer is in how the set is split.</p>
+<p><strong>The development portion grows.</strong> It is the part the team tunes and compares against freely. New categories, new cases graded from production failures, harder versions of saturated capability sets: all of it lands here, continuously.</p>
+<p><strong>The protected portion stays frozen</strong>, between deliberate, dated refreshes, so that a comparison across quarters still means something. Every decision made on it leaks a little, because the team learns which way it moved, so the refresh rule is written in advance: a stated number of decisions or a stated period, with replacements drawn from newly graded cases.</p>
+<p><strong>And every addition to either is a recorded change</strong>, dated in the change log, so that a year later the question of whether a score moved because the product changed or because the set did has an answer.</p>
+<hr>
+<h2 id="the-leak-that-runs-the-other-way-the-system-consumes-its-eval-set">The leak that runs the other way: the system consumes its eval set</h2>
+<p>Everything so far assumes the eval set and the system are separate things that can be compared. They stop being separate when the system consumes its own eval set. It happens without a decision, and it is both the most damaging way an eval set decays and the easiest to build by accident.</p>
+<p>The job agent this book follows has a recorded instance. In an earlier version of that system, the production ranker was set to retrain daily on every label the owner had ever applied. That is a reasonable design and it is why the thing worked: more labels, fresher model, better ranking. The log records a clear improvement on the comparison it ran.</p>
+<p>And the labels it trained on included the frozen eval set's.</p>
+<p>Nobody decided that. The eval set was built from labeled postings, the labels lived in one place, and the retrain consumed the labels. There was no moment at which a person chose to train the production model on the test items; there was a pipeline that read a table.</p>
+<p>What saved the measurement is that the evaluation harness kept its own holdout, which the log also records. It trained a separate copy of the model without the eval items and tested that copy on those items. So the eval set stayed honest, by a discipline established for a different reason, and the contamination showed up as a property of the production model rather than as a corrupted readout.</p>
+<p>The escape was narrow. Had the eval been run against the live model on the set's own items, as the obvious implementation would, every one of them would have been an item the model was trained on. The readout would have been excellent. It would have been measuring memorization, it would have risen over time as the retrain consumed more of the set, and nothing in the number would have indicated which of those was happening. That is the team fitting the eval set, arriving as a pipeline rather than as a mistake.</p>
+<p>Three defenses, in the order they cost.</p>
+<p><strong>Know where the labels go.</strong> One question, asked once, at design time: what else reads this table. On most projects the answer includes something nobody mentioned, because label stores are useful and get reused.</p>
+<p><strong>Keep the protected portion out of every training path and every regenerated split</strong>, by construction rather than by convention, and have the manifest, the version-controlled file that pins each set by content hash, make it checkable. A split redrawn with a new seed or a refreshed cohort stops being protected without anyone deciding it should; on the project the splits are held by employer and carried by a family identifier, so that cannot happen unnoticed.</p>
+<p>**Treat the eval harness's own holdout discipline as non-negotiable even when it seems redundant.** On that project it was the only thing standing between a good result and an uninterpretable one, and it was in place before anybody knew it would be needed.</p>
+<hr>
+<h2 id="the-instruments-half-life">The instrument's half-life</h2>
+<p>An eval set is an instrument, and instruments need re-calibration on a schedule rather than after an incident. A set that has not been looked at in a year is not a stable baseline; it is an unexamined one, and the two are indistinguishable from the readout.</p>
+<p><strong>Put a review date on the set, not just on the cases.</strong> Once or twice a year, the domain expert re-reads a sample of the expected answers and says whether they are still the answers. It is a spot check, not a re-grading: it catches the business changing its mind without the set hearing about it.</p>
+<hr>
+<h2 id="passing-and-working-harder">Passing, and working harder</h2>
+<p>One kind of drift never shows on the score. Every case still reaches the right answer, but the agent takes more tool calls, more tokens and more time to get there. It usually arrives with a change somebody made for a good reason, a cheaper model, a longer context, a new tool, and sometimes with no change at all, when the model underneath moves.</p>
+<p>Every run should already record tokens, tool calls and time per case (Chapter <a href="chapter-09.html">9</a>). Compare them across successive runs on the same set, and read them beside the score, never instead of it.</p>
+<hr>
+<h2 id="keep-in-your-pocket">Keep in your pocket</h2>
+<blockquote><ul><li><strong>Constancy has an expiry date.</strong> The world moves under a still set, or the set stops being hard; the remedies are opposite.</li><li><strong>The most common drift is the business changing its mind</strong>, and it looks like the eval set being wrong.</li><li><strong>Check a score increase against cases nobody tuned on.</strong></li><li><strong>The development portion grows; the protected portion stays frozen between dated refreshes.</strong></li><li><strong>Read tokens, tool calls and time per case beside the score.</strong></li><li><strong>Ask, once, what else reads the label table.</strong> The system can consume its own eval set.</li></ul></blockquote>
+<hr>
+<p class="sources"><a href="notes.html#chapter-16-drift-in-the-world-and-in-the-eval-set">Sources for this chapter</a></p>
+<nav class="turn" aria-label="Chapter navigation"><a href="chapter-15.html">← Chapter 15 · Every move is a deployment</a><a href="chapter-17.html">Chapter 17 · Retirement, and who held it →</a></nav>
+<div class="yf-signature">
+  <div class="yf-name"><a rel="author" href="https://yoramfriedman.com/">Yoram Friedman, MD</a></div>
+  <div>Physician, product leader and author of the Agentic AI Series</div>
+  <div class="yf-reading-links">
+    <a href="https://yoramfriedman.com/">yoramfriedman.com</a>
+    <a href="https://data-decisions-and-clinics.com/">Articles</a>
+    <a href="https://agenticaiproductmanagement.com/">Books</a>
+    <a href="https://www.linkedin.com/in/yoramf/">LinkedIn</a>
+  </div>
+</div>
+</main></div>
+<footer><a rel="author" href="https://yoramfriedman.com/">Yoram Friedman, MD</a><span>First edition · 2027</span><a href="../#evals">Return to the series</a></footer>
+</body>
+</html>

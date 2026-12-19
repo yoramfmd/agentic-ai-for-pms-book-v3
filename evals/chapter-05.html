@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 5 · Evals are not QA · The Book of Evals</title>
+<meta name="description" content="In a great many organizations the eval set lands on the QA team&#x27;s board with a story point estimate. A fixed list of cases with agreed answers looks like…">
+<link rel="canonical" href="https://agenticaiproductmanagement.com/evals/chapter-05.html">
+<meta name="author" content="Yoram Friedman, MD">
+<link rel="stylesheet" href="../assets/author.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Chapter 5 · Evals are not QA", "url": "https://agenticaiproductmanagement.com/evals/chapter-05.html", "author": {"@type": "Person", "@id": "https://yoramfriedman.com/#person", "name": "Yoram Friedman", "honorificSuffix": "MD", "url": "https://yoramfriedman.com/"}, "isPartOf": {"@type": "Book", "@id": "https://agenticaiproductmanagement.com/evals/#book", "url": "https://agenticaiproductmanagement.com/evals/"}}</script>
+<link rel="stylesheet" href="../assets/catalogue/fonts/fonts.css">
+<link rel="stylesheet" href="reader.css">
+<script defer src="../assets/analytics.js" data-umami-id="6701185a-719e-4b6f-baaf-dcd504ef6b1a" data-site-analytics="umami-v2"></script>
+</head>
+<body>
+<header><a href="../#evals">← The Agentic AI Series</a><strong>The Book of Evals</strong><a href="./">Contents</a><a href="https://a.co/d/0iJbsvWf" rel="noopener" target="_blank">Amazon ↗</a></header>
+<div class="body"><aside><a href="./"><img src="../assets/catalogue/covers/book-of-evals.jpg" alt="The Book of Evals contents" width="132" height="211"></a><nav aria-label="Book contents"><a href="front-matter.html">Copyright and dedication</a><a href="preface.html">Preface · The project that passed everything</a><a href="reading-guide.html">Reading Guide · How to read this book</a><a href="part-one.html">Part One · Why software that acts needs evals</a><a href="chapter-01.html">Chapter 1 · What actually changed: software that acts</a><a href="chapter-02.html">Chapter 2 · The sentence everyone approved</a><a href="chapter-03.html">Chapter 3 · The three who left the room</a><a href="chapter-04.html">Chapter 4 · Four artifacts and the eval set that holds them</a><a aria-current="page" href="chapter-05.html">Chapter 5 · Evals are not QA</a><a href="chapter-06.html">Chapter 6 · What an eval is, and is not</a><a href="chapter-07.html">Chapter 7 · When the team hands its own work to an agent</a><a href="part-two.html">Part Two · The eval set, from the first case to retirement</a><a href="chapter-08.html">Chapter 8 · Can this be evaluated at all?</a><a href="chapter-09.html">Chapter 9 · A short spec and the eval set</a><a href="chapter-10.html">Chapter 10 · Making the eval set</a><a href="chapter-11.html">Chapter 11 · Choosing the model and the architecture with evals</a><a href="chapter-12.html">Chapter 12 · Building against the eval set</a><a href="chapter-13.html">Chapter 13 · The gate: what evidence buys a rung</a><a href="chapter-14.html">Chapter 14 · Evals in production</a><a href="chapter-15.html">Chapter 15 · Every move is a deployment</a><a href="chapter-16.html">Chapter 16 · Drift, in the world and in the eval set</a><a href="chapter-17.html">Chapter 17 · Retirement, and who held it</a><a href="chapter-18.html">Chapter 18 · What makes it a dunning agent</a><a href="chapter-19.html">Chapter 19 · What evals cannot hold</a><a href="coda.html">Coda · The argument, and where to start</a><a href="appendix.html">Appendix · The eval file, in blank</a><a href="notes.html">Notes · Sources by chapter</a><a href="author.html">About the Author</a></nav></aside><main>
+<p class="label">Deep dive / Evaluations</p>
+<h1>Chapter 5 · Evals are not QA</h1>
+<p>In a great many organizations the eval set lands on the QA team's board with a story point estimate. A fixed list of cases with agreed answers looks like a test suite: graded cases, expected outcomes, pass bars, re-run before every change. The person who owns those is the person who owns quality assurance.</p>
+<p>That handoff is the most expensive wrong turn in the subject, and not because QA is the wrong function to run the set. <em>Run it</em> is not the difficult part, and handing over the running quietly hands over the deciding.</p>
+<hr>
+<h2 id="start-with-what-transfers-because-most-of-it-does">Start with what transfers, because most of it does</h2>
+<p>The dismissive version of this chapter would be that evals are new and testing has nothing to teach them. That is false.</p>
+<p>Thirty years of test discipline produced ideas this work depends on completely. That a regression suite exists to stay green, and that its value is in catching what you did not think to look for. That fixtures have to be held constant or a comparison means nothing. That a gate before merge is cheaper than an incident after release. That coverage is a real property with a real cost curve, and that the uncovered part is where defects live. That flaky tests destroy trust faster than failing tests. That somebody has to own the build going red.</p>
+<p>The practices in the rest of this book assume a reader who has that discipline rather than one who needs it explained.</p>
+<p>The structural mapping holds too.</p>
+<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Testing</th><th>Evals</th></tr></thead><tbody><tr><td>Epic</td><td>Capability definition</td></tr><tr><td>Acceptance criteria</td><td>Eval criteria</td></tr><tr><td>Unit test</td><td>Single-step eval</td></tr><tr><td>Integration test</td><td>Trajectory eval, which checks the whole sequence of steps the agent took</td></tr><tr><td>Regression test</td><td>Continuous eval, re-run after every model change</td></tr><tr><td>Test plan</td><td>Eval set</td></tr><tr><td>Traceability matrix</td><td>Judge rubric, the scoring guide an automated grader applies, mapped back to the original criteria</td></tr><tr><td>User acceptance testing</td><td>Human review of the trajectories the system flagged</td></tr></tbody></table></div>
+<p>Table 5.1. How test artifacts map to eval artifacts.</p>
+<p>That mapping is useful and this book does not improve on it. It takes seriously the one row where the analogy inverts, and adds the row that did not exist when the mapping was drawn.</p>
+<hr>
+<h2 id="what-a-passing-run-tells-you">What a passing run tells you</h2>
+<p>An eval run that reports forty-seven passed, three failed, is reporting a fact about one afternoon.</p>
+<p>In traditional software a passing test is a statement about the system: the behavior is now fixed, and the test exists so that it stays fixed. In an agentic system a passing test is a draw from a distribution. A single green run tells you the behavior is <em>possible</em>, a much weaker claim than <em>established</em>. So binary pass or fail is not a sufficient gate for a non-deterministic system. Repeated sampling and a rate, with the category and the number of runs attached, is reporting a fact about the product.</p>
+<p>Two more breaks follow from the same root.</p>
+<p><strong>Component tests do not compose.</strong> A pipeline whose every stage passes in isolation has not been tested. The stages have. A product whose model passes evals at ninety-five percent is not a product that is reliable at ninety-five percent.</p>
+<p><strong>Execution stopped being observable.</strong> An agentic system can produce a semantically correct output, pass the eval, and never have performed the underlying action. The agent writes *order updated and closed*, the automated judge reads the output and scores it accurate, the test passes, and no API call was ever made. Semantic validation reads what the agent said. State validation checks what actually changed in the target system. A release gate that runs the first and calls it done has half a gate.</p>
+<hr>
+<h2 id="the-row-that-did-not-exist">The row that did not exist</h2>
+<p>A coding agent handed a requirement now produces the implementation and the tests for it in one pass, from one reading of the requirement. If the reading was wrong, both are wrong, and they are wrong consistently, which is the condition under which a test suite reports success.</p>
+<p>Passing continuous integration (CI), the automated checks run on every change, has served for twenty years as a proxy for correctness. The proxy was sound because a human wrote the test with an intention in mind. A test generated from the same misreading as the code has no independence from it. This is the ordinary output of the ordinary workflow, which is why a coding agent has to be held to an eval set it did not write, every time, with no exceptions (Chapter <a href="chapter-12.html">12</a>). On any real project, engineering CI and the business evaluations will diverge, with the engineering side green.</p>
+<p>The suite does not encode what the product is supposed to do. It encodes what the agent understood, asserted against what the agent built. Green means the agent agreed with itself.</p>
+<hr>
+<h2 id="the-nearer-cousin-is-a-labeled-dataset">The nearer cousin is a labeled dataset</h2>
+<p>Quality assurance is the comparison teams reach for. The nearer one is the data scientist, usually two desks away, who has been doing this work for twenty years.</p>
+<p>Ask a data scientist what it takes to ship a classifier. They will describe assembling a set of examples, attaching the correct answer to each one, getting those answers from somebody who actually knows the domain, holding part of the set back so the measurement stays honest, and accepting that the quality of the labels caps the quality of everything downstream. No amount of model sophistication rescues a badly labeled set. The labeling is the expensive part, it is the part that needs judgment rather than engineering, and everybody in that discipline knows it.</p>
+<p>That is also a description of an eval set. A training set teaches a model what good looks like. An eval set checks whether something already built agrees. Cases with endorsed answers, a held-out portion, provenance tracked, labels supplied by whoever holds the domain knowledge: the shape is identical and only the arrow is reversed.</p>
+<p>Which makes the omission easier to explain than it looks. Nobody ships a classifier without labeled data, because without it there is no model at all. A generative model arrives already trained, so the labeling step is not forced, and a team can get all the way to production without ever writing down a single correct answer. The obligation did not disappear when the model came pre-trained. It moved from the beginning of the project to the middle, and most teams did not notice the move because nothing stopped them. The same people would never ship a fraud classifier with no test set. They will ship a language model making the same category of decision, on the same data, with nothing graded.</p>
+<p>Three things transfer directly, with twenty years of practice attached.</p>
+<p><strong>The labels limit what the set can show.</strong> A model is measured against the judgment encoded in the set, and where that judgment is unstable, real differences between models disappear into it.</p>
+<p><strong>The held-out portion is not optional.</strong> Tune against your whole set and you have built a model of your own test, which reads as success until production arrives with cases nobody wrote.</p>
+<p><strong>The threshold is a cost decision, not a statistical one.</strong> Every classifier makes the operator choose where to sit between false positives and false negatives, and that choice belongs to whoever owns what each error costs. It is the same exchange rate the product manager sets, how much worse one kind of error is than the other, and it has never been the model's to make.</p>
+<p>Invite the data scientist who already does this. They have done all of it before, on smaller models, and have usually not been asked into the conversation about the agent.</p>
+<hr>
+<h2 id="so-why-not-give-it-to-qa">So why not give it to QA</h2>
+<p>Everything above is about mechanics, and QA could absorb all of it. The reason the handoff fails is upstream of mechanics.</p>
+<p>A test asserts a fact: the total equals eleven ninety-nine, the record was written, the endpoint returned 204. Somebody can be wrong about whether the assertion holds, and finding out is a technical activity with a technical answer.</p>
+<p>An eval case asserts a judgment: <em>this invoice should be held</em>, *this candidate is a stretch rather than a no*, <em>this posting asks for a combination no real person holds</em>. Somebody can be wrong about that too, but finding out is not a technical activity. It requires the person who holds the domain knowledge, and the product manager who owns what each kind of error costs, and it is exactly the authorship that left with the people who used to finish the specification.</p>
+<p>Hand the eval set to QA as a deliverable and what actually transfers is the authorship. The cases that get written are the ones that can be written without that knowledge: the format checks, the schema validations, the obvious rejections, the things the structured fields alone decide. Those are real and they belong in the set. They are also the cheap half. The expensive half, the taste rejections and the mixed domains and the cases that are correct to decline, cannot be authored by someone who does not hold the judgment, and their absence does not show in a green report.</p>
+<p>The ownership line from <em>Agentic AI for Busy Product Managers</em> still holds in its original form. Engineering runs the evals. The product manager owns what success means. The domain expert owns the authorization rule and what counts as evidence for it, with a veto, and the architect owns whether a boundary is a rule or a wall.</p>
+<p>What none of them owns is the release decision. The eval set informs it; one named person, accountable for releasing this task, signs it, with other evidence beside the set. QA can decide whether the set ran cleanly and what it reported. It cannot decide whether the result is good enough to ship.</p>
+<hr>
+<h2 id="keep-in-your-pocket">Keep in your pocket</h2>
+<blockquote><ul><li><strong>The nearer cousin is a labeled training set.</strong> Training examples teach. Eval cases check.</li><li><strong>A passing eval is a draw from a distribution</strong>, not a statement about the system.</li><li><strong>Semantic validation reads what the agent said. State validation checks what changed.</strong></li><li><strong>Green means the agent agreed with itself</strong> when the same kind of system writes the code and the tests.</li><li><strong>Handing the eval set to QA transfers the authorship</strong>, and the missing hard cases do not show in a green report.</li></ul></blockquote>
+<hr>
+<p class="sources"><a href="notes.html#chapter-5-evals-are-not-qa">Sources for this chapter</a></p>
+<nav class="turn" aria-label="Chapter navigation"><a href="chapter-04.html">← Chapter 4 · Four artifacts and the eval set that holds them</a><a href="chapter-06.html">Chapter 6 · What an eval is, and is not →</a></nav>
+<div class="yf-signature">
+  <div class="yf-name"><a rel="author" href="https://yoramfriedman.com/">Yoram Friedman, MD</a></div>
+  <div>Physician, product leader and author of the Agentic AI Series</div>
+  <div class="yf-reading-links">
+    <a href="https://yoramfriedman.com/">yoramfriedman.com</a>
+    <a href="https://data-decisions-and-clinics.com/">Articles</a>
+    <a href="https://agenticaiproductmanagement.com/">Books</a>
+    <a href="https://www.linkedin.com/in/yoramf/">LinkedIn</a>
+  </div>
+</div>
+</main></div>
+<footer><a rel="author" href="https://yoramfriedman.com/">Yoram Friedman, MD</a><span>First edition · 2027</span><a href="../#evals">Return to the series</a></footer>
+</body>
+</html>

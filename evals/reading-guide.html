@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading Guide · How to read this book · The Book of Evals</title>
+<meta name="description" content="The chapters run in the order a project does, from the first conversation to the day the agent is switched off. You can read them that way. If you have a…">
+<link rel="canonical" href="https://agenticaiproductmanagement.com/evals/reading-guide.html">
+<meta name="author" content="Yoram Friedman, MD">
+<link rel="stylesheet" href="../assets/author.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Reading Guide · How to read this book", "url": "https://agenticaiproductmanagement.com/evals/reading-guide.html", "author": {"@type": "Person", "@id": "https://yoramfriedman.com/#person", "name": "Yoram Friedman", "honorificSuffix": "MD", "url": "https://yoramfriedman.com/"}, "isPartOf": {"@type": "Book", "@id": "https://agenticaiproductmanagement.com/evals/#book", "url": "https://agenticaiproductmanagement.com/evals/"}}</script>
+<link rel="stylesheet" href="../assets/catalogue/fonts/fonts.css">
+<link rel="stylesheet" href="reader.css">
+<script defer src="../assets/analytics.js" data-umami-id="6701185a-719e-4b6f-baaf-dcd504ef6b1a" data-site-analytics="umami-v2"></script>
+</head>
+<body>
+<header><a href="../#evals">← The Agentic AI Series</a><strong>The Book of Evals</strong><a href="./">Contents</a><a href="https://a.co/d/0iJbsvWf" rel="noopener" target="_blank">Amazon ↗</a></header>
+<div class="body"><aside><a href="./"><img src="../assets/catalogue/covers/book-of-evals.jpg" alt="The Book of Evals contents" width="132" height="211"></a><nav aria-label="Book contents"><a href="front-matter.html">Copyright and dedication</a><a href="preface.html">Preface · The project that passed everything</a><a aria-current="page" href="reading-guide.html">Reading Guide · How to read this book</a><a href="part-one.html">Part One · Why software that acts needs evals</a><a href="chapter-01.html">Chapter 1 · What actually changed: software that acts</a><a href="chapter-02.html">Chapter 2 · The sentence everyone approved</a><a href="chapter-03.html">Chapter 3 · The three who left the room</a><a href="chapter-04.html">Chapter 4 · Four artifacts and the eval set that holds them</a><a href="chapter-05.html">Chapter 5 · Evals are not QA</a><a href="chapter-06.html">Chapter 6 · What an eval is, and is not</a><a href="chapter-07.html">Chapter 7 · When the team hands its own work to an agent</a><a href="part-two.html">Part Two · The eval set, from the first case to retirement</a><a href="chapter-08.html">Chapter 8 · Can this be evaluated at all?</a><a href="chapter-09.html">Chapter 9 · A short spec and the eval set</a><a href="chapter-10.html">Chapter 10 · Making the eval set</a><a href="chapter-11.html">Chapter 11 · Choosing the model and the architecture with evals</a><a href="chapter-12.html">Chapter 12 · Building against the eval set</a><a href="chapter-13.html">Chapter 13 · The gate: what evidence buys a rung</a><a href="chapter-14.html">Chapter 14 · Evals in production</a><a href="chapter-15.html">Chapter 15 · Every move is a deployment</a><a href="chapter-16.html">Chapter 16 · Drift, in the world and in the eval set</a><a href="chapter-17.html">Chapter 17 · Retirement, and who held it</a><a href="chapter-18.html">Chapter 18 · What makes it a dunning agent</a><a href="chapter-19.html">Chapter 19 · What evals cannot hold</a><a href="coda.html">Coda · The argument, and where to start</a><a href="appendix.html">Appendix · The eval file, in blank</a><a href="notes.html">Notes · Sources by chapter</a><a href="author.html">About the Author</a></nav></aside><main>
+<p class="label">Deep dive / Evaluations</p>
+<h1>Reading Guide · How to read this book</h1>
+<p>The chapters run in the order a project does, from the first conversation to the day the agent is switched off. You can read them that way. If you have a job to do now, start with the route that fits your team. The coda sets out the same steps in one place.</p>
+<h2 id="three-routes">Three routes</h2>
+<p><strong>No agent yet.</strong></p>
+<ol><li>Name the person who owns the answer, and spend an hour watching the work. Chapters <a href="chapter-08.html">8</a> and <a href="chapter-10.html">10</a>.</li><li>Check that the right answers exist. Chapter <a href="chapter-08.html">8</a>.</li><li>Write the human brief and a first short spec. Chapters <a href="chapter-04.html">4</a> and <a href="chapter-09.html">9</a>.</li><li>Build the first hundred cases and set some aside. Compare options on the rest, and save the cases set aside for the final check. Chapters <a href="chapter-04.html">4</a>, <a href="chapter-10.html">10</a> and <a href="chapter-11.html">11</a>.</li></ol>
+<p><strong>An agent, and no eval set.</strong></p>
+<ol><li>Name the owner and watch the work. Chapters <a href="chapter-08.html">8</a> and <a href="chapter-10.html">10</a>.</li><li>Check that the right answers exist before writing anything down. Chapter <a href="chapter-08.html">8</a>.</li><li>Write the short spec from what that check settled. Chapter <a href="chapter-09.html">9</a>.</li><li>Build the first hundred cases and set some aside before anyone tunes the agent. Chapters <a href="chapter-04.html">4</a> and <a href="chapter-10.html">10</a>.</li><li>Set each pass bar, then run the agent. Chapters <a href="chapter-06.html">6</a>, <a href="chapter-13.html">13</a> and <a href="chapter-15.html">15</a>.</li><li>Rerun a fixed set of cases on a schedule, and decide how real failures from production become new cases. Chapters <a href="chapter-12.html">12</a> and <a href="chapter-14.html">14</a>.</li></ol>
+<p><strong>Buying an agent.</strong></p>
+<ol><li>Write down what good enough means. Chapters <a href="chapter-04.html">4</a> and <a href="chapter-09.html">9</a>.</li><li>Build your own eval set from your own cases, and keep part of it private. Chapters <a href="chapter-10.html">10</a> and <a href="chapter-18.html">18</a>.</li><li>Ask each vendor which tests you can run, which you can read, which stay private, and how a disputed result is settled. Chapter <a href="chapter-18.html">18</a>.</li><li>Run every candidate on the same cases in the same way. Chapter <a href="chapter-18.html">18</a>.</li><li>Freeze your eval set before it governs anything, and rerun it after every vendor update. Chapters <a href="chapter-15.html">15</a> and <a href="chapter-18.html">18</a>.</li></ol>
+<h2 id="the-templates-and-their-chapters">The templates and their chapters</h2>
+<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Template</th><th>Chapter</th><th>Filled example</th></tr></thead><tbody><tr><td>1. The human brief</td><td>4</td><td></td></tr><tr><td>2. The short spec</td><td>9</td><td>The job agent's boxed spec</td></tr><tr><td>3. One case</td><td>4, 8 and 10</td><td>Table 4.3</td></tr><tr><td>4. The category table</td><td>9, 10 and 12</td><td>Table 10.3, an extract</td></tr><tr><td>5. Decision record for a comparison</td><td>11</td><td></td></tr><tr><td>6. A gate</td><td>13</td><td></td></tr><tr><td>7. Before sign-off</td><td>6</td><td></td></tr><tr><td>8. The fingerprint</td><td>15</td><td></td></tr><tr><td>9. A change</td><td>15</td><td>Tables 15.2 and 15.3</td></tr><tr><td>10. The drift rule</td><td>14 and 16</td><td></td></tr><tr><td>11. Seeded errors</td><td>19</td><td></td></tr><tr><td>12. The handover</td><td>17</td><td></td></tr></tbody></table></div>
+<hr>
+<nav class="turn" aria-label="Chapter navigation"><a href="preface.html">← Preface · The project that passed everything</a><a href="part-one.html">Part One · Why software that acts needs evals →</a></nav>
+<div class="yf-signature">
+  <div class="yf-name"><a rel="author" href="https://yoramfriedman.com/">Yoram Friedman, MD</a></div>
+  <div>Physician, product leader and author of the Agentic AI Series</div>
+  <div class="yf-reading-links">
+    <a href="https://yoramfriedman.com/">yoramfriedman.com</a>
+    <a href="https://data-decisions-and-clinics.com/">Articles</a>
+    <a href="https://agenticaiproductmanagement.com/">Books</a>
+    <a href="https://www.linkedin.com/in/yoramf/">LinkedIn</a>
+  </div>
+</div>
+</main></div>
+<footer><a rel="author" href="https://yoramfriedman.com/">Yoram Friedman, MD</a><span>First edition · 2027</span><a href="../#evals">Return to the series</a></footer>
+</body>
+</html>

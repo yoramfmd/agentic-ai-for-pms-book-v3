@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 19 · What evals cannot hold · The Book of Evals</title>
+<meta name="description" content="When the owner of the job agent re-graded ten roles blind to his first answers, he agreed with himself on only half of them, and one rule survived: the…">
+<link rel="canonical" href="https://agenticaiproductmanagement.com/evals/chapter-19.html">
+<meta name="author" content="Yoram Friedman, MD">
+<link rel="stylesheet" href="../assets/author.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Chapter 19 · What evals cannot hold", "url": "https://agenticaiproductmanagement.com/evals/chapter-19.html", "author": {"@type": "Person", "@id": "https://yoramfriedman.com/#person", "name": "Yoram Friedman", "honorificSuffix": "MD", "url": "https://yoramfriedman.com/"}, "isPartOf": {"@type": "Book", "@id": "https://agenticaiproductmanagement.com/evals/#book", "url": "https://agenticaiproductmanagement.com/evals/"}}</script>
+<link rel="stylesheet" href="../assets/catalogue/fonts/fonts.css">
+<link rel="stylesheet" href="reader.css">
+<script defer src="../assets/analytics.js" data-umami-id="6701185a-719e-4b6f-baaf-dcd504ef6b1a" data-site-analytics="umami-v2"></script>
+</head>
+<body>
+<header><a href="../#evals">← The Agentic AI Series</a><strong>The Book of Evals</strong><a href="./">Contents</a><a href="https://a.co/d/0iJbsvWf" rel="noopener" target="_blank">Amazon ↗</a></header>
+<div class="body"><aside><a href="./"><img src="../assets/catalogue/covers/book-of-evals.jpg" alt="The Book of Evals contents" width="132" height="211"></a><nav aria-label="Book contents"><a href="front-matter.html">Copyright and dedication</a><a href="preface.html">Preface · The project that passed everything</a><a href="reading-guide.html">Reading Guide · How to read this book</a><a href="part-one.html">Part One · Why software that acts needs evals</a><a href="chapter-01.html">Chapter 1 · What actually changed: software that acts</a><a href="chapter-02.html">Chapter 2 · The sentence everyone approved</a><a href="chapter-03.html">Chapter 3 · The three who left the room</a><a href="chapter-04.html">Chapter 4 · Four artifacts and the eval set that holds them</a><a href="chapter-05.html">Chapter 5 · Evals are not QA</a><a href="chapter-06.html">Chapter 6 · What an eval is, and is not</a><a href="chapter-07.html">Chapter 7 · When the team hands its own work to an agent</a><a href="part-two.html">Part Two · The eval set, from the first case to retirement</a><a href="chapter-08.html">Chapter 8 · Can this be evaluated at all?</a><a href="chapter-09.html">Chapter 9 · A short spec and the eval set</a><a href="chapter-10.html">Chapter 10 · Making the eval set</a><a href="chapter-11.html">Chapter 11 · Choosing the model and the architecture with evals</a><a href="chapter-12.html">Chapter 12 · Building against the eval set</a><a href="chapter-13.html">Chapter 13 · The gate: what evidence buys a rung</a><a href="chapter-14.html">Chapter 14 · Evals in production</a><a href="chapter-15.html">Chapter 15 · Every move is a deployment</a><a href="chapter-16.html">Chapter 16 · Drift, in the world and in the eval set</a><a href="chapter-17.html">Chapter 17 · Retirement, and who held it</a><a href="chapter-18.html">Chapter 18 · What makes it a dunning agent</a><a aria-current="page" href="chapter-19.html">Chapter 19 · What evals cannot hold</a><a href="coda.html">Coda · The argument, and where to start</a><a href="appendix.html">Appendix · The eval file, in blank</a><a href="notes.html">Notes · Sources by chapter</a><a href="author.html">About the Author</a></nav></aside><main>
+<p class="label">Deep dive / Evaluations</p>
+<h1>Chapter 19 · What evals cannot hold</h1>
+<p>When the owner of the job agent re-graded ten roles blind to his first answers, he agreed with himself on only half of them, and one rule survived: the agent may never call him credible for a role he called no chance twice. Everything else about that question became a number the team watches rather than a number that gates. That is the first limit of the eval set, the fixed list of real cases, each with its agreed answer, that the agent is graded against: where the agreed answer is in dispute, even with the owner himself, the case cannot gate.</p>
+<hr>
+<h2 id="the-set-is-no-steadier-than-the-judgment-it-records">The set is no steadier than the judgment it records</h2>
+<p>A set is a record of judgment. Where the people who own a question give the same answer every time, a bar on it means something. Where they do not, a bar measures their day as much as the agent. Medicine has measured this for decades under the name intra-observer variability: the same radiologist reading the same film on two occasions and not always reaching the same report. In one study, experienced radiologists re-reading their own abdominal CT reports, blind to the first read, disagreed with themselves in a major way about a third of the time. It is not a scandal in that field, and it should not be one here.</p>
+<p>So part of every set is a number nobody gates on. Our illustrative collections desk, where an agent chases unpaid invoices, shows the shape. Whether an invoice with a thin dispute history should be held for a week or chased now may be a call the collections lead, who owns the right answer, makes differently on Monday and Thursday. Whether an invoice with an open quality complaint is ever chased without a person deciding is not. The first is reported. The second is a wall, a rule the agent can never break, enforced in code. No amount of rigor turns the first into the second, and a team that tries spends a quarter tuning against somebody's mood.</p>
+<hr>
+<h2 id="the-cost-the-eval-set-never-sees">The cost the eval set never sees</h2>
+<p>A rung is the level of action an agent is permitted. Every rung below acting alone depends on a person. The agent proposes and somebody approves, or the agent acts and somebody reviews a sample, or the agent escalates and somebody answers. The rungs are safe to the extent that the person is there, paying attention, and still able to do the work they are checking.</p>
+<p>The agent's score does not measure the person reviewing its work, and it does not price them. Testing the reviewer takes a separate test.</p>
+<p>A regulator reached the edge of this independently. The discussion paper on generative AI in medical devices that the FDA published for comment in August 2026 asks good questions about evaluation, including how to evaluate the reliability of a supervisory agent itself. It also treats continuous clinician supervision as placing a product lower on its risk scale. It names automation bias and proposes sampling clinician review after launch, but it never asks what the supervision costs in reviewer-hours or whether it is still happening on a busy Tuesday. A framework that counts human review in a product's favor, and never prices the review, is counting on something it has not checked.</p>
+<p>The people doing the checking fail in two ways, and this series has named both. The first is speed: the agent produces output far faster than anybody can review it with care, so review becomes a glance, and a glance is not validation. The second is slower: a reviewer who has stopped doing the underlying work gradually loses the pattern recognition that made the review worth anything. <em>The Two-Stage Supervision Collapse</em> is the name for the pair. Under both sits automation complacency: when automation is reliable and attention is stretched, monitoring falls off, and the person cannot feel the difference.</p>
+<p>A product can hold every bar in this book while the people behind its lower rungs stop being there.</p>
+<h3 id="price-it-and-test-it">Price it, and test it</h3>
+<p>Two practices move supervision from an assumption into something with a number attached.</p>
+<p><strong>Price the review.</strong> Minutes per reviewed case, times the cases per week, times the cost of the people doing it. Put that number in the decision record, the log of who decided what and why, beside the agent's own running cost. A rung that is cheap only because the review is uncounted is not cheap, and a rung that requires more review than the team has is not a rung the team actually holds.</p>
+<p><strong>Seed known errors.</strong> The only eval a human supervisor ever gets is a case where the right answer is known and the supervisor does not know it is a test. Airport screening has done this for years, projecting images of prohibited items into the bags screeners see and measuring how often they catch them. The collections version is one planted reminder in a hundred that should have been held: a quality complaint in the history, a correct-looking draft. The rate at which reviewers catch it tells you whether the rung you granted still has a person in it.</p>
+<p>Two conditions keep the practice safe and honest. A planted item can never reach a real customer, whatever the reviewer does: something that does not depend on the person being tested intercepts it after the review. And the planted cases have to look like ordinary work, or the test measures whether reviewers recognize a test. The catch rate is performance on the probes, which is evidence about supervision rather than proof of it. Because it measures people's work, in much of Europe it may also need consultation with a works council or an equivalent body before it starts. That argues for running it openly, as an announced standing practice: the probes still work when reviewers know they exist and not which items they are.</p>
+<p>Seeded errors are a separate test, of the reviewer rather than the agent. Keep them in their own category and report their catch rate apart from the agent's score.</p>
+<hr>
+<h2 id="right-and-not-used">Right, and not used</h2>
+<p>The last limit is the plainest: an eval cannot tell you the product is right.</p>
+<p>A product can pass every behavioral evaluation in this book and still lose the users it was built for. They route around it, or use it for the easy half of the work and do the rest the old way, or accept its drafts and then rewrite them. The distinction between intrinsic measures, how good the system is, and outcome measures, whether it made anything better for the people using it, is the closest this book's measurement comes: the edits users make, the work they take back, the share of the queue the agent actually handles. Those signals sit beside the set. They are not in it, and no amount of grading will put them there.</p>
+<p>And a product can be the wrong product, competently delivered. The specification was right on the day it was written and the business has since moved, which at its extreme is a reason to retire the agent. The set measures conformance to a specification. Whether the specification still deserves conformance is the question of the human brief, the short document saying what the product is for, answered by the people who own the purpose, and the only instrument for it is going back and asking them.</p>
+<hr>
+<h2 id="what-the-set-holds">What the set holds</h2>
+<p>None of these limits is a reason to build less of the eval set. They describe what it is for: holding, in a form a machine can be measured against, as much of the people's judgment as they can put into cases, and making visible the part they could not.</p>
+<p>Which of your bars has the person who owns it ever been asked to meet?</p>
+<hr>
+<h2 id="keep-in-your-pocket">Keep in your pocket</h2>
+<blockquote><ul><li><strong>The set is no steadier than the judgment it records.</strong> Where the owners do not give the same answer twice, report the number; gate only where they do.</li><li><strong>The agent's score does not measure the reviewer.</strong> Seeded errors are a separate test of the reviewer.</li><li><strong>Price the review</strong>: minutes per case, times volume, times cost, beside the agent's own cost.</li><li><strong>Check reviewers with realistic planted errors that cannot reach customers.</strong></li><li><strong>Passing is not being used.</strong> Outcome measures sit beside the set, not inside it.</li><li><strong>Conformance is not purpose.</strong> Whether the specification still deserves conformance is the human brief's question, and only its owners can answer it.</li></ul></blockquote>
+<hr>
+<p class="sources"><a href="notes.html#chapter-19-what-evals-cannot-hold">Sources for this chapter</a></p>
+<nav class="turn" aria-label="Chapter navigation"><a href="chapter-18.html">← Chapter 18 · What makes it a dunning agent</a><a href="coda.html">Coda · The argument, and where to start →</a></nav>
+<div class="yf-signature">
+  <div class="yf-name"><a rel="author" href="https://yoramfriedman.com/">Yoram Friedman, MD</a></div>
+  <div>Physician, product leader and author of the Agentic AI Series</div>
+  <div class="yf-reading-links">
+    <a href="https://yoramfriedman.com/">yoramfriedman.com</a>
+    <a href="https://data-decisions-and-clinics.com/">Articles</a>
+    <a href="https://agenticaiproductmanagement.com/">Books</a>
+    <a href="https://www.linkedin.com/in/yoramf/">LinkedIn</a>
+  </div>
+</div>
+</main></div>
+<footer><a rel="author" href="https://yoramfriedman.com/">Yoram Friedman, MD</a><span>First edition · 2027</span><a href="../#evals">Return to the series</a></footer>
+</body>
+</html>

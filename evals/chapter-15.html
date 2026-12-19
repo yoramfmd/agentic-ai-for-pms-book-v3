@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 15 · Every move is a deployment · The Book of Evals</title>
+<meta name="description" content="A team ships an agent, and then somebody changes the model version. Nobody files a release. There is no code change, no pull request, no deployment, and…">
+<link rel="canonical" href="https://agenticaiproductmanagement.com/evals/chapter-15.html">
+<meta name="author" content="Yoram Friedman, MD">
+<link rel="stylesheet" href="../assets/author.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Chapter 15 · Every move is a deployment", "url": "https://agenticaiproductmanagement.com/evals/chapter-15.html", "author": {"@type": "Person", "@id": "https://yoramfriedman.com/#person", "name": "Yoram Friedman", "honorificSuffix": "MD", "url": "https://yoramfriedman.com/"}, "isPartOf": {"@type": "Book", "@id": "https://agenticaiproductmanagement.com/evals/#book", "url": "https://agenticaiproductmanagement.com/evals/"}}</script>
+<link rel="stylesheet" href="../assets/catalogue/fonts/fonts.css">
+<link rel="stylesheet" href="reader.css">
+<script defer src="../assets/analytics.js" data-umami-id="6701185a-719e-4b6f-baaf-dcd504ef6b1a" data-site-analytics="umami-v2"></script>
+</head>
+<body>
+<header><a href="../#evals">← The Agentic AI Series</a><strong>The Book of Evals</strong><a href="./">Contents</a><a href="https://a.co/d/0iJbsvWf" rel="noopener" target="_blank">Amazon ↗</a></header>
+<div class="body"><aside><a href="./"><img src="../assets/catalogue/covers/book-of-evals.jpg" alt="The Book of Evals contents" width="132" height="211"></a><nav aria-label="Book contents"><a href="front-matter.html">Copyright and dedication</a><a href="preface.html">Preface · The project that passed everything</a><a href="reading-guide.html">Reading Guide · How to read this book</a><a href="part-one.html">Part One · Why software that acts needs evals</a><a href="chapter-01.html">Chapter 1 · What actually changed: software that acts</a><a href="chapter-02.html">Chapter 2 · The sentence everyone approved</a><a href="chapter-03.html">Chapter 3 · The three who left the room</a><a href="chapter-04.html">Chapter 4 · Four artifacts and the eval set that holds them</a><a href="chapter-05.html">Chapter 5 · Evals are not QA</a><a href="chapter-06.html">Chapter 6 · What an eval is, and is not</a><a href="chapter-07.html">Chapter 7 · When the team hands its own work to an agent</a><a href="part-two.html">Part Two · The eval set, from the first case to retirement</a><a href="chapter-08.html">Chapter 8 · Can this be evaluated at all?</a><a href="chapter-09.html">Chapter 9 · A short spec and the eval set</a><a href="chapter-10.html">Chapter 10 · Making the eval set</a><a href="chapter-11.html">Chapter 11 · Choosing the model and the architecture with evals</a><a href="chapter-12.html">Chapter 12 · Building against the eval set</a><a href="chapter-13.html">Chapter 13 · The gate: what evidence buys a rung</a><a href="chapter-14.html">Chapter 14 · Evals in production</a><a aria-current="page" href="chapter-15.html">Chapter 15 · Every move is a deployment</a><a href="chapter-16.html">Chapter 16 · Drift, in the world and in the eval set</a><a href="chapter-17.html">Chapter 17 · Retirement, and who held it</a><a href="chapter-18.html">Chapter 18 · What makes it a dunning agent</a><a href="chapter-19.html">Chapter 19 · What evals cannot hold</a><a href="coda.html">Coda · The argument, and where to start</a><a href="appendix.html">Appendix · The eval file, in blank</a><a href="notes.html">Notes · Sources by chapter</a><a href="author.html">About the Author</a></nav></aside><main>
+<p class="label">Deep dive / Evaluations</p>
+<h1>Chapter 15 · Every move is a deployment</h1>
+<p>A team ships an agent, and then somebody changes the model version. Nobody files a release. There is no code change, no pull request, no deployment, and the behavior of the product is now different in ways that will not be visible for two weeks.</p>
+<p>The same is true of a prompt edit, a rule adjustment, a retrieval index rebuild, a change to the data the system reads, and an upstream provider's silent migration from one model snapshot to another. In a deterministic system none of those is a deployment because none of them changes behavior. In an agentic system every one of them is a deployment, and your change management process knows about none of them. It was built for code.</p>
+<hr>
+<h2 id="what-the-tools-do-and-what-they-leave-to-you">What the tools do, and what they leave to you</h2>
+<p>An eval set is a fixed list of real cases, each with its agreed answer, that the agent is graded against. The tools that hold eval sets version them, tag them, label them and name their train and test splits. What a version label cannot do is prove that the eval set behind a decision is the one in the file today. A label is a name somebody typed. A content hash is computed from the cases and answers themselves: change one word in one case and the hash changes. That is how you show a set was frozen instead of claiming it. Some tools compute a digest of a dataset, sometimes from a sample of its rows. The test is whether the hash covers every case, every label and the rubric behind the decision. The hash is one entry in the run's fingerprint.</p>
+<hr>
+<h2 id="the-fingerprint">The fingerprint</h2>
+<p>A score means nothing on its own. It means something attached to the conditions that produced it, and those conditions are more numerous than teams record.</p>
+<p><strong>Every score carries a fingerprint</strong>, and the fingerprint names everything that could have moved:</p>
+<ul><li>the eval set, by content hash, not by version label</li><li>the rubric or grading criteria, by hash</li><li>the model, by its exact version identifier rather than its family name</li><li>the inference settings, including temperature, whether any extended reasoning mode was on, and whether output is constrained to a schema</li><li>the prompt or brief, by hash</li><li>the rules and the application or harness around the model, by version</li><li>the data the agent reads at run time, by snapshot</li><li>the run count and the seed, where one applies</li><li>the judge model and its settings, if a judge grades</li></ul>
+<p>The date goes beside the fingerprint, as a note on the run. It is not one of the fields you compare.</p>
+<p>And the rule that gives the fingerprint its purpose:</p>
+<blockquote><p>**Compare a score only with the last run whose fingerprint matches in every field except the one change being tested.**</p></blockquote>
+<p>A new model against the old one, a new prompt against the old one, with everything else identical. Two scores whose fingerprints differ in more than that field are two measurements of two different systems, and a chart that puts them on the same axis will be used to justify a decision nobody can attribute.</p>
+<p>The fingerprint also settles a piece of advice that circulates widely: run evaluations at temperature zero so the results stop varying. Temperature is the setting that controls how much a model varies its answers. The settings in the fingerprint should be the settings production runs, except for the one variable under test. A set run at zero for an agent that runs above zero in production measures a system nobody ships, and it hides the variation that is the thing being measured. The same holds for reasoning mode and schema enforcement: each is a variable, and each is changed on purpose, one at a time, or not at all. The judge is a different matter. A model grading the outputs should run as steadily as it can, at zero where the provider allows it, because its variation is noise in the grading rather than behavior of the product.</p>
+<p>The model is the field most often recorded as a family name. <em>The frontier model from this lab</em> is not a fingerprint entry; <em>the provider's version 4.2 of 15 October, at temperature 0</em> is. The setting belongs beside the version: the project's model comparison found one model spanning 0.717 to 0.864 across its own configurations, a range wider than the gap between the best model and the reference.</p>
+<hr>
+<h2 id="what-makes-a-freeze-demonstrable-rather-than-asserted">What makes a freeze demonstrable rather than asserted</h2>
+<p>Hash each case. Hash the set. Record the hashes in a manifest that lives in version control, while the cases themselves live wherever the real material has to live, which for anything carrying customer text is outside the code repository. Anybody can check the manifest against what is on disk, at any time, without trusting the platform that stored it.</p>
+<p>The job agent this book follows works this way: its sets live outside git because they hold posting text and the owner's labels, and a manifest in git pins each set by content hash. It costs an afternoon to build.</p>
+<p>It also settles who owns the set. An eval set whose integrity depends on a vendor's versioning feature inherits that vendor's lifecycle. A set pinned by hashes in your own repository does not.</p>
+<hr>
+<h2 id="four-changes-that-trigger-a-test-run">Four changes that trigger a test run</h2>
+<div class="table" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>The move</th><th>Why it is a deployment</th></tr></thead><tbody><tr><td><strong>A model version change</strong>, including one the provider made for you</td><td>Different weights, different judgment on the ambiguous cases, no code changed</td></tr><tr><td><strong>A prompt or brief edit</strong></td><td>The instruction that was holding the behavior in place is the thing that moved</td></tr><tr><td><strong>A rule change</strong></td><td>Including the ones that look like configuration, such as a threshold or a policy file</td></tr><tr><td><strong>A data change</strong></td><td>New sources, a rebuilt search index, a schema change upstream, a field that started arriving empty</td></tr></tbody></table></div>
+<p>Table 15.1. Four moves your release process probably does not see.</p>
+<p>The procedure is the same for each: run the small set, the fixed hundred development cases run on every change; compare with the last run whose fingerprint matches in every field except this change; record the new fingerprint; and if the comparison is not clean, stop. Before the move reaches production, not after.</p>
+<hr>
+<h2 id="what-the-record-looks-like">What the record looks like</h2>
+<p>Here is the record one change produces, on our illustrative collections desk, where the agent prepares dunning actions for a collections lead to approve.</p>
+<blockquote><p><strong>2026-11-04 · Prompt change, the agent's brief</strong></p>
+<p><strong>What moved.</strong> One clause added to the agent's brief: an invoice with correspondence in the last ninety days goes to a person regardless of its dispute flag.</p>
+<p><strong>Why.</strong> Three prepared actions the lead overrode in the last two weeks, all with the reason only in an email thread. Candidates raised by the standing rule; graded by the collections lead on 11-02.</p>
+<p><strong>Fingerprint before</strong>, abbreviated. set a7f3c1e9, rubric 4b02dd71, model pinned to the provider's version 4.2 of 15 October, temperature 0 (production's setting), no extended reasoning, brief 91c4af08, 10 runs, seed 4417.</p>
+<p><strong>Fingerprint after.</strong> Identical except brief e5d7b230; rules, harness and data snapshot unchanged.</p>
+<p><strong>Cost.</strong> Tokens per case 1,920 against 1,880; tool calls per case unchanged.</p>
+<p><strong>Small set.</strong> 95 of 100 cases passing on every run, against 93 of 100 at the previous fingerprint. The hidden-reason category moved from 8/10 to 10/10. No category regressed.</p>
+<p><strong>Decision.</strong> Deploy. The brief hash goes into the record; the three graded cases join the development portion.</p>
+<p><strong>Who.</strong> Product manager proposed, collections lead graded, engineering ran it.</p></blockquote>
+<p>Table 15.2. Illustrative collections record: one change.</p>
+<p>Only one field moved, so nothing but that clause and the ordinary variation between runs can explain the two extra passes. Two cases is not yet evidence that the clause helped; the next runs say whether it held.</p>
+<p>The job agent's record of one change has the same shape. The editor is the stage that reads the strongest candidates and picks the few worth showing; its charter says what it is for.</p>
+<blockquote><p><strong>2026-10-17, evening · Editor charter</strong></p>
+<p><strong>What moved.</strong> What the editor is for. Wanting orders the list and never removes a role; a stretch counts as a pick; credibility rejects only at no chance.</p>
+<p><strong>Why.</strong> On the small set the editor found 13 of 40 wanted roles.</p>
+<p><strong>Held constant.</strong> The same hundred cases, the same model, the same earlier stages.</p>
+<p><strong>Result.</strong> 26 of 40 wanted roles found. Unwanted roles rejected fell from 54 of 54 to about 85 percent; about three in four picks right, against every one before. Run cost $2.63.</p>
+<p><strong>Decision.</strong> Charter adopted.</p></blockquote>
+<p>Table 15.3. Job agent record: the editor charter.</p>
+<hr>
+<h2 id="a-model-swapped-under-a-stable-name">A model swapped under a stable name</h2>
+<p>Prompt, rule and data edits usually leave a trace: somebody edits a file, merges a change, runs a migration, and a process can attach to each. A provider can change a model silently, and that is the failure that produces the sentence *nothing changed, it just started behaving differently.*</p>
+<p>A team calls a hosted model through a stable alias, which is common practice and the form most documentation examples use, even though providers offer, and recommend for production, identifiers that refer to one fixed version. The alias points at whichever version the provider considers current. In March it resolves to one set of weights. In June the provider promotes a newer snapshot and retires the old one on a published schedule that nobody on the team was reading.</p>
+<p>Now trace the team's instrumentation.</p>
+<p><strong>The code is unchanged</strong>, so version control has nothing to show. No deployment ran, so the release process has no event. The prompt is unchanged, so a prompt-versioning tool reports nothing. The dashboards are unchanged, because latency and error rate are fine; the new model is perfectly healthy and answers every request. And the product's judgment on the ambiguous cases has moved, in a direction nobody chose, with no artifact anywhere recording that it happened.</p>
+<p>The only thing that notices is a fixed set run on a schedule against a recorded fingerprint. Two small practices follow, both to adopt before you need them.</p>
+<p><strong>Run the small set periodically, not only on change.</strong> Weekly is enough for most products. The cost is about two dollars fifty a run and the thing it buys is an event where otherwise there would be none. A scheduled run that comes back different when nobody touched anything is the single most informative result this book describes.</p>
+<p><strong>Record the resolved version, never the alias.</strong> Most providers return, on each response, the model or model version that served it. Capture it. A fingerprint reading *the current frontier model from this lab* cannot detect the move it exists to detect, and a team that records the alias has built an instrument with a blind spot shaped like its most likely failure.</p>
+<hr>
+<h2 id="the-rollback-rehearsed">The rollback, rehearsed</h2>
+<p>Every team has a rollback plan. Most have never run it.</p>
+<p>A written rollback is a belief about how long recovery takes. A rehearsed rollback is a measurement, and the gap between them is reliably large and always discovered at the worst moment. Three things only a rehearsal establishes.</p>
+<p><strong>How long it takes</strong>, as a number, from decision to restored behavior.</p>
+<p><strong>That the previous state is still reachable.</strong> A prompt is a file in a repository, which is easy. A model version may have been deprecated by its provider, in which case your rollback target no longer exists and you have found that out in the rehearsal rather than during an incident.</p>
+<p><strong>That somebody can tell afterward what happened.</strong> Which means the audit record was written during the event and can be read back by a person who was not there. At the release gate engineering is asked whether the change can be reconstructed afterward; a rehearsed rollback, read back afterward from its own record, is where that gets a real answer.</p>
+<p>The sign-off list asks for a model version policy and a rollback that has been rehearsed: know which version you run, know what you would move to, and have moved to it once on purpose.</p>
+<p>One team that deploys into clinical settings treats this as a standing capability rather than a procedure for bad days, keeping the ability to tune or roll back at every stage of a widening release.</p>
+<p>None of this replaces the release machinery an engineering team already owns: releasing to a small group of users first, a kill switch, the model version recorded on every request. It adds one thing. The small set runs at each stage of the widening, so each stage is judged on behavior as well as on errors and latency.</p>
+<hr>
+<h2 id="keep-in-your-pocket">Keep in your pocket</h2>
+<blockquote><ul><li><strong>Every model, prompt, rule and data move is a deployment</strong>, and your change process was built for code.</li><li><strong>Every score carries a fingerprint.</strong> Compare a score only with the last run whose fingerprint matches in every field except the one change being tested.</li><li><strong>Record the exact model version and its settings</strong>, never the family name or the alias.</li><li><strong>Run the small set on a schedule, not only on change.</strong> A provider can move the model under a stable name.</li><li><strong>A version label asserts a freeze; a content hash demonstrates one.</strong></li><li><strong>A rehearsed rollback is a measurement; a written one is a belief.</strong></li></ul></blockquote>
+<hr>
+<p class="sources"><a href="notes.html#chapter-15-every-move-is-a-deployment">Sources for this chapter</a></p>
+<nav class="turn" aria-label="Chapter navigation"><a href="chapter-14.html">← Chapter 14 · Evals in production</a><a href="chapter-16.html">Chapter 16 · Drift, in the world and in the eval set →</a></nav>
+<div class="yf-signature">
+  <div class="yf-name"><a rel="author" href="https://yoramfriedman.com/">Yoram Friedman, MD</a></div>
+  <div>Physician, product leader and author of the Agentic AI Series</div>
+  <div class="yf-reading-links">
+    <a href="https://yoramfriedman.com/">yoramfriedman.com</a>
+    <a href="https://data-decisions-and-clinics.com/">Articles</a>
+    <a href="https://agenticaiproductmanagement.com/">Books</a>
+    <a href="https://www.linkedin.com/in/yoramf/">LinkedIn</a>
+  </div>
+</div>
+</main></div>
+<footer><a rel="author" href="https://yoramfriedman.com/">Yoram Friedman, MD</a><span>First edition · 2027</span><a href="../#evals">Return to the series</a></footer>
+</body>
+</html>

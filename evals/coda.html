@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coda · The argument, and where to start · The Book of Evals</title>
+<meta name="description" content="For fifty years, software did exactly what somebody told it to do. When it was wrong, it usually broke loudly, and it gave the same answer every time. The…">
+<link rel="canonical" href="https://agenticaiproductmanagement.com/evals/coda.html">
+<meta name="author" content="Yoram Friedman, MD">
+<link rel="stylesheet" href="../assets/author.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Coda · The argument, and where to start", "url": "https://agenticaiproductmanagement.com/evals/coda.html", "author": {"@type": "Person", "@id": "https://yoramfriedman.com/#person", "name": "Yoram Friedman", "honorificSuffix": "MD", "url": "https://yoramfriedman.com/"}, "isPartOf": {"@type": "Book", "@id": "https://agenticaiproductmanagement.com/evals/#book", "url": "https://agenticaiproductmanagement.com/evals/"}}</script>
+<link rel="stylesheet" href="../assets/catalogue/fonts/fonts.css">
+<link rel="stylesheet" href="reader.css">
+<script defer src="../assets/analytics.js" data-umami-id="6701185a-719e-4b6f-baaf-dcd504ef6b1a" data-site-analytics="umami-v2"></script>
+</head>
+<body>
+<header><a href="../#evals">← The Agentic AI Series</a><strong>The Book of Evals</strong><a href="./">Contents</a><a href="https://a.co/d/0iJbsvWf" rel="noopener" target="_blank">Amazon ↗</a></header>
+<div class="body"><aside><a href="./"><img src="../assets/catalogue/covers/book-of-evals.jpg" alt="The Book of Evals contents" width="132" height="211"></a><nav aria-label="Book contents"><a href="front-matter.html">Copyright and dedication</a><a href="preface.html">Preface · The project that passed everything</a><a href="reading-guide.html">Reading Guide · How to read this book</a><a href="part-one.html">Part One · Why software that acts needs evals</a><a href="chapter-01.html">Chapter 1 · What actually changed: software that acts</a><a href="chapter-02.html">Chapter 2 · The sentence everyone approved</a><a href="chapter-03.html">Chapter 3 · The three who left the room</a><a href="chapter-04.html">Chapter 4 · Four artifacts and the eval set that holds them</a><a href="chapter-05.html">Chapter 5 · Evals are not QA</a><a href="chapter-06.html">Chapter 6 · What an eval is, and is not</a><a href="chapter-07.html">Chapter 7 · When the team hands its own work to an agent</a><a href="part-two.html">Part Two · The eval set, from the first case to retirement</a><a href="chapter-08.html">Chapter 8 · Can this be evaluated at all?</a><a href="chapter-09.html">Chapter 9 · A short spec and the eval set</a><a href="chapter-10.html">Chapter 10 · Making the eval set</a><a href="chapter-11.html">Chapter 11 · Choosing the model and the architecture with evals</a><a href="chapter-12.html">Chapter 12 · Building against the eval set</a><a href="chapter-13.html">Chapter 13 · The gate: what evidence buys a rung</a><a href="chapter-14.html">Chapter 14 · Evals in production</a><a href="chapter-15.html">Chapter 15 · Every move is a deployment</a><a href="chapter-16.html">Chapter 16 · Drift, in the world and in the eval set</a><a href="chapter-17.html">Chapter 17 · Retirement, and who held it</a><a href="chapter-18.html">Chapter 18 · What makes it a dunning agent</a><a href="chapter-19.html">Chapter 19 · What evals cannot hold</a><a aria-current="page" href="coda.html">Coda · The argument, and where to start</a><a href="appendix.html">Appendix · The eval file, in blank</a><a href="notes.html">Notes · Sources by chapter</a><a href="author.html">About the Author</a></nav></aside><main>
+<p class="label">Deep dive / Evaluations</p>
+<h1>Coda · The argument, and where to start</h1>
+<p>For fifty years, software did exactly what somebody told it to do. When it was wrong, it usually broke loudly, and it gave the same answer every time. The software teams ship today is different. It is built on large language models, it can handle requests nobody planned for, and it can act on its own. It can also be wrong without any sign of it, and give a different answer tomorrow.</p>
+<p>Something else changed. People used to fill the gaps in every specification without anyone noticing: the approver who used judgment before saying yes, the operator who knew which cases were special, and the developer who asked when something was unclear. An agent can take over any of those decisions. When it does, their judgment is missing from a system that acts.</p>
+<p>An eval set puts that judgment back. It is a list of real cases, each with the right answer written beside it. The best cases come from watching the people who do the work and from the records of what they decided. Cases written by a model come last. Every case is graded by someone with the authority to say what right means. The list stays the same while the model, the prompts and the data change, and part of it is kept aside so nobody can tune the agent to pass it.</p>
+<p>The eval set is the evidence for every decision about the product: whether to build it, which technology to use, how much the agent may do on its own, whether a change can ship, whether the world has moved, and when to retire it. That is why the product manager's way to control the code is the evals.</p>
+<p>It has limits. An eval set shows that the agent behaves the way the people who own the work would want. It does not show that customers get the benefit they paid for; only real use shows that. It is only as reliable as the people who grade it. And the agent's score cannot tell whether the people supervising it are still paying attention; that takes a separate test of the reviewers.</p>
+<hr>
+<h2 id="where-to-start">Where to start</h2>
+<p>Teams arrive at this book from three places. <em>How to Read This Book</em>, after the preface, gives the chapters behind each step. The appendix has a blank template for each document named here.</p>
+<p><strong>No agent yet.</strong></p>
+<ol><li><strong>Name the person who owns the answer, and spend an hour watching the work.</strong> Write down the cases nobody documented, and why.</li><li><strong>Check that the right answers exist.</strong> Give twenty cases to the two people most likely to disagree, and ask the owner to grade ten of them twice without seeing the first answers. If the answers do not hold, the right decision may be not to build.</li><li><strong>Write the human brief</strong>, which says what the product is for and what the customer gains, and a first short spec, the six decisions that go inside the executable brief.</li><li><strong>Build the first hundred cases and set some aside.</strong> Compare options on the rest before anything is built, and save the cases set aside for the final check.</li></ol>
+<p><strong>An agent, and no eval set.</strong></p>
+<ol><li><strong>Name the owner and watch the work.</strong></li><li><strong>Check that the right answers exist</strong> before writing anything down.</li><li><strong>Write the short spec</strong> from what that check settled.</li><li><strong>Build the first hundred cases and set some aside</strong> before anyone tunes the agent.</li><li><strong>Set each pass bar, then run the agent.</strong> Test changes on the working cases and check release decisions on the cases set aside. Record which model and settings produced each result and what each run cost.</li><li><strong>Rerun a fixed set of cases on a schedule</strong>, and decide how real failures from production become new cases.</li></ol>
+<p><strong>Buying an agent.</strong></p>
+<ol><li><strong>Write down what good enough means</strong>: the kinds of cases, the pass bar for each, and the benefit you are paying for.</li><li><strong>Build your own eval set from your own cases</strong>, graded by your own experts, and keep part of it private.</li><li><strong>Ask each vendor</strong> which tests you can run, which you can read, which stay private, and how a disputed result is settled.</li><li><strong>Run every candidate on the same cases in the same way</strong>, with the cost per case beside the pass rate. Passing makes a vendor eligible; it does not win the contract. Choose among the eligible on cost, integration and terms.</li><li><strong>Freeze your eval set before it governs anything</strong>, and rerun it after every vendor update.</li></ol>
+<p>The first steps take days, not months.</p>
+<hr>
+<nav class="turn" aria-label="Chapter navigation"><a href="chapter-19.html">← Chapter 19 · What evals cannot hold</a><a href="appendix.html">Appendix · The eval file, in blank →</a></nav>
+<div class="yf-signature">
+  <div class="yf-name"><a rel="author" href="https://yoramfriedman.com/">Yoram Friedman, MD</a></div>
+  <div>Physician, product leader and author of the Agentic AI Series</div>
+  <div class="yf-reading-links">
+    <a href="https://yoramfriedman.com/">yoramfriedman.com</a>
+    <a href="https://data-decisions-and-clinics.com/">Articles</a>
+    <a href="https://agenticaiproductmanagement.com/">Books</a>
+    <a href="https://www.linkedin.com/in/yoramf/">LinkedIn</a>
+  </div>
+</div>
+</main></div>
+<footer><a rel="author" href="https://yoramfriedman.com/">Yoram Friedman, MD</a><span>First edition · 2027</span><a href="../#evals">Return to the series</a></footer>
+</body>
+</html>
