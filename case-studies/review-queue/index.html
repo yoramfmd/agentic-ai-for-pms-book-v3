@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Who reviews the queue? A staffing exercise for a reminder agent | Yoram Friedman, MD</title>
+  <meta name="author" content="Yoram Friedman, MD">
+  <meta name="description" content="The agent drafts every reminder and a person approves every send. Set the volume, the disputes and the reviewers, then decide what to tell the collections lead.">
+  <link rel="canonical" href="https://agenticaiproductmanagement.com/case-studies/review-queue/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/catalogue/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="The Agentic AI Series">
+  <meta property="og:title" content="Who reviews the queue?">
+  <meta property="og:description" content="A person approves every reminder the agent drafts. On Friday the queue needs 240 minutes of review and the team has 180. An interactive product management exercise.">
+  <meta property="og:url" content="https://agenticaiproductmanagement.com/case-studies/review-queue/">
+  <meta property="og:image" content="https://agenticaiproductmanagement.com/case-studies/review-queue/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Who reviews the queue? A grid of 80 invoices: 20 disputes triaged, 30 drafts approved and 30 still waiting.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../assets/catalogue/fonts/fonts.css">
+  <link rel="stylesheet" href="queue.css">
+  <link rel="stylesheet" href="../case.css">
+  <script defer src="queue.js"></script>
+  <script defer src="../../assets/analytics.js" data-umami-id="6701185a-719e-4b6f-baaf-dcd504ef6b1a" data-site-analytics="umami-v2"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Who reviews the queue?", "description": "An interactive exercise on the cost of human approval: how many reviewer minutes a queue of agent-drafted payment reminders needs, and what to do when the shift is too short.", "url": "https://agenticaiproductmanagement.com/case-studies/review-queue/", "mainEntityOfPage": "https://agenticaiproductmanagement.com/case-studies/review-queue/", "image": "https://agenticaiproductmanagement.com/case-studies/review-queue/og.png", "inLanguage": "en", "author": {"@id": "https://yoramfriedman.com/#person", "@type": "Person", "name": "Yoram Friedman", "honorificSuffix": "MD", "url": "https://yoramfriedman.com/"}, "isPartOf": {"@type": "WebSite", "name": "The Agentic AI Series", "url": "https://agenticaiproductmanagement.com/"}}</script>
+</head>
+<body class="book-site" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="shell topbar series-nav">
+    <a class="brand" href="../../#top">The Agentic AI Series<span>by Yoram Friedman</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="../../#catalogue">Books</a>
+      <a href="../../#resources">Resources</a>
+      <a href="../../#author" class="desktop-nav">Author</a>
+      <a class="publication" href="https://data-decisions-and-clinics.com/">Data, Decisions and Clinics <span aria-hidden="true">↗</span></a>
+    </nav>
+    <a class="start-reading" href="../../book3/preface.html">Start reading</a>
+  </header>
+  <main id="main">
+    <div class="story-intro">
+      <div>
+        <p class="tag">Product management &nbsp; / &nbsp; Interactive exercise</p>
+        <h1>Who reviews the queue?</h1>
+        <p>It’s Friday afternoon at Ostermill. The reminder agent has worked through 80 overdue invoices. It drafted a reminder for 60 and flagged 20 as disputed. A person has to look at every one before anything goes out.</p>
+        <p>In <a href="../reminder-agent/">the reminder agent case</a> I kept a person in the loop. This exercise asks what that costs. What will you tell the collections lead before the team goes home?</p>
+        <p class="case-credit">By <a rel="author" href="https://yoramfriedman.com/">Yoram Friedman, MD</a></p>
+        <a class="start" href="#shift">Try the shift <span aria-hidden="true">↓</span></a>
+      </div>
+      <img width="1536" height="1024" src="queue.svg" alt="A grid of 80 squares, one per invoice: 20 dark for disputes triaged, 30 green for drafts approved and 30 striped for invoices still waiting.">
+    </div>
+    <section id="shift" class="q" aria-labelledby="shift-title">
+      <div class="q-shell">
+        <div class="q-top">
+          <div>
+            <p class="q-eyebrow">Ostermill · Fictional case</p>
+            <h2 id="shift-title">The review queue</h2>
+          </div>
+          <div class="q-presets" role="group" aria-label="Choose a shift">
+            <span>Choose a shift</span>
+            <button type="button" data-s="0">Friday</button>
+            <button type="button" data-s="1">Month end</button>
+            <button type="button" data-s="2">One reviewer out</button>
+          </div>
+        </div>
+        <div class="q-grid">
+          <aside>
+            <p class="q-k">Staffing and demand</p>
+            <div class="q-field"><label for="vol">Invoices <output id="volN" for="vol"></output></label><input type="range" id="vol" min="20" max="240" step="10" value="80"></div>
+            <div class="q-field"><label for="rate">Disputed share <output id="rateN" for="rate"></output></label><input type="range" id="rate" min="0" max="60" step="5" value="25"></div>
+            <div class="q-field"><label for="staff">Reviewers <output id="staffN" for="staff"></output></label><input type="range" id="staff" min="1" max="8" value="2"></div>
+            <div class="q-field"><label for="mins">Minutes per reviewer <output id="minsN" for="mins"></output></label><input type="range" id="mins" min="30" max="240" step="15" value="90"></div>
+            <p>Assume six minutes to triage a dispute and two to approve a routine draft. Only the collections lead can change the review policy.</p>
+          </aside>
+          <div class="q-result" aria-live="polite">
+            <p class="q-k">At the cutoff</p>
+            <h3 id="headline"></h3>
+            <p id="math"></p>
+            <div class="q-bar" role="img" id="chart"><div id="tri" class="ex"></div><div id="app" class="ok"></div><div id="wait" class="hold"></div></div>
+            <div class="q-keys"><span><i class="ex"></i><b id="ntri"></b> disputes triaged</span><span><i class="ok"></i><b id="napp"></b> drafts approved</span><span><i class="hold"></i><b id="nwait"></b> waiting</span></div>
+            <p class="q-rule" id="what"></p>
+            <div class="q-action"><strong id="recommend"></strong><p id="advice"></p><span id="sensitivity" class="q-muted"></span></div>
+            <noscript><p>This exercise needs JavaScript. With the Friday numbers, 80 invoices need 240 minutes of review and two reviewers have 180 between them, so 30 drafts are still waiting at the cutoff.</p></noscript>
+          </div>
+        </div>
+        <div class="q-call">
+          <div>
+            <p class="q-k">Your call</p>
+            <h3>What would you fund?</h3>
+            <p class="q-muted">Consider labor, customer impact and the cost of delay. No option lets the agent send on its own.</p>
+          </div>
+          <div>
+            <div class="q-select" role="radiogroup" aria-label="Your call">
+              <label><input type="radio" name="call" value="hold" checked>Keep staffing and defer unfinished reviews.</label>
+              <label><input type="radio" name="call" value="cover">Request enough coverage to finish the queue.</label>
+              <label><input type="radio" name="call" value="pilot">Test a shorter approval step in a sandbox.</label>
+            </div>
+            <div id="record" aria-live="polite"></div>
+            <div class="q-buttons" id="answers"><button type="button" class="primary" id="save">Save decision note</button><button type="button" id="reset">Reset</button></div>
+          </div>
+        </div>
+        <details>
+          <summary>Assumptions and limits</summary>
+          <p>All volumes, minutes and staffing are invented. The model pools available minutes across reviewers and rounds the number of disputes to the nearest invoice. All work is available at the start. It assigns whole reviews to disputes first, then routine drafts, without accounting for interruptions, handoffs or arrival times. If any disputes remain untriaged, routine drafts wait. Extra reviewer counts assume the same shift length.</p>
+          <p>Assume perfect routing and a clean draft for every undisputed invoice. A completed dispute review opens an investigation. Approval is a decision, not a delivery. No messages are sent. Test routing errors separately before relying on this estimate. All calculations run locally. The decision note downloads as plain text.</p>
+        </details>
+      </div>
+    </section>
+    <div class="reflection">
+      <div><p class="tag">The product decision</p><h2>Approval takes minutes.</h2></div>
+      <div>
+        <p>Keeping a person in the loop is a staffing decision. Every approval takes minutes, and somebody has to own those minutes before the agent goes live.</p>
+        <p>When the queue is longer than the shift, the pressure is to approve faster. A reviewer who can’t keep up doesn’t stop reviewing. They start scanning, and <a href="../../book4/ch17-hitl-fails.html">a scan isn’t a review</a>. I’d let a reminder wait until Monday before I’d send it because the clock ran out.</p>
+        <p>So I’d settle three things before launch: who reviews, how many minutes each review gets, and who owns the work that doesn’t fit. Before anyone shortens the approval step, I’d test the shorter version on copies and count the complaints it misses.</p>
+        <p class="method"><strong>About the exercise.</strong> Ostermill and every number here are invented. The model pools the reviewers’ minutes and has all the work ready at the start, so it flatters the team. A real shift has interruptions, handoffs and late arrivals. The calculation runs in your browser. No invoices are real and nothing is sent.</p>
+        <p class="visit">Keep reading</p>
+        <nav aria-label="Related work">
+          <a href="../reminder-agent/">Who gets to press Send?</a>
+          <a href="https://data-decisions-and-clinics.com/watching-is-not-a-job/">Watching Is Not a Job ↗</a>
+          <a href="../../book4/ch17-hitl-fails.html">Why Human-in-the-Loop Fails</a>
+          <a href="../../whitepapers/designing-for-the-supervising-user.html">Designing for the Supervising User</a>
+        </nav>
+      </div>
+    </div>
+  </main>
+  <footer class="yf-footer" aria-label="Yoram Friedman’s sites">
+    <div class="shell yf-inner">
+      <div class="yf-author">
+        <a rel="author" href="https://yoramfriedman.com/">Yoram Friedman, MD</a>
+        <a href="https://yoramfriedman.com/">yoramfriedman.com</a>
+        <a href="mailto:contact@aiproductexpert.com">contact@aiproductexpert.com</a>
+        <a href="https://www.linkedin.com/in/yoramf/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <div class="yf-group">
+        <strong>Projects</strong>
+        <div class="yf-sites">
+          <a href="https://reasontank.com/">ReasonTank</a>
+          <a href="https://ideationtank.com/">IdeationTank</a>
+          <a href="https://evaltank.com/">EvalTank</a>
+          <a href="https://aiproductexpert.com/">BookAgent</a>
+          <a href="https://yoramfriedman.com/#agent-jobagent">JobAgent</a>
+          <a href="https://www.ainetworkbuilder.com/">NetworkBuilder</a>
+          <a href="https://www.stacktco.com/">StackTCO</a>
+        </div>
+      </div>
+      <div class="yf-group">
+        <strong>Writing</strong>
+        <a href="https://data-decisions-and-clinics.com/">Data, Decisions and Clinics</a>
+        <a href="https://agenticaiproductmanagement.com/">The Agentic AI Series</a>
+      </div>
+    </div>
+    <p class="shell series-credit">© 2026 Yoram Friedman. All five books free online. Print editions on Amazon.</p>
+  </footer>
+</body>
+</html>
