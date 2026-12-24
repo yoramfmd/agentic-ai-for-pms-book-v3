@@ -272,10 +272,18 @@ def build_sidebar(active_slug: str) -> str:
 
 # ── page shell ────────────────────────────────────────────────────────────────
 
+# Keep page descriptions independent of changes to the first paragraph.
+PAGE_DESCRIPTIONS = {
+    'agentic-pm-behavior-governance.html': 'Assess how teams govern AI agents across a product portfolio. Use this Claude Cowork skill to decide which controls to consolidate and when.',
+    'agentic-pm-brief.html': 'Write two briefs for an AI agent in Claude Cowork. Explain the business decision to stakeholders and specify the behavior engineering needs to build.',
+    'agentic-pm-lifecycle.html': 'Find the next step for your AI product. This Claude Cowork skill identifies the decision you face and directs you to the right product management skill.',
+}
+
+
 def page_shell(skill_slug: str, eyebrow: str, color: str, title: str, description: str, body_html: str) -> str:
     sidebar = build_sidebar(skill_slug)
     install_url = f"{REPO_URL}/raw/main/releases/{skill_slug}.skill"
-    desc_meta = html.escape(description[:160])
+    desc_meta = html.escape(PAGE_DESCRIPTIONS.get(skill_slug + ".html", description[:160]))
     design_example = """    <h2 id="reminder-example">When should a reminder agent stay silent?</h2>
     <p><strong>Input.</strong> A domestic invoice for €4,800 is 14 days overdue. The ledger shows no dispute. The customer emailed a complaint this morning.</p>
     <p><strong>Decision rule.</strong> An open complaint overrides the ledger. Hold the reminder and send the case to a person for review.</p>

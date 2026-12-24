@@ -356,8 +356,19 @@ def build_sidebar(active_fname: str, ordered_entries):
 
 # ── page shell ────────────────────────────────────────────────────────────────
 
+# Keep page descriptions independent of changes to the first paragraph.
+PAGE_DESCRIPTIONS = {
+    'not-all-humans-in-the-loop-are-the-same-human.html': 'Two product managers watch the same AI agent approve a vendor. Why does only one spot the missed check, and what would it take to train the other?',
+    'operating-inside-the-org.html': 'How can a product manager get an AI risk heard? Bring evidence, put a price on the risk and agree on when to roll back the agent.',
+    'references.html': 'Find the research cited in The Agentic AI Practitioner on professional judgment, human oversight and the evaluation of AI systems.',
+    'the-loop-that-teaches-you-back.html': 'Give drafting and criticism to different models. Design a feedback loop that leaves you better able to judge the next result.',
+    'the-proficiency-check.html': 'Can you still spot a bad recommendation from an AI agent? Try three exercises that test your judgment before you see the answer.',
+}
+
+
 def page_shell(title: str, desc: str, fname: str, meta_line: str,
                sidebar: str, body: str, prev_link, next_link) -> str:
+    desc = PAGE_DESCRIPTIONS.get(fname, desc)
     nav_prev = f'<a class="prev" href="{prev_link[0]}">{prev_link[1]}</a>' if prev_link else ""
     nav_next = f'<a class="next" href="{next_link[0]}">{next_link[1]}</a>' if next_link else ""
     nav_row = f'  <div class="chapter-nav">{nav_prev}{nav_next}</div>' if (nav_prev or nav_next) else ""

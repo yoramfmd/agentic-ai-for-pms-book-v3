@@ -11,11 +11,17 @@
     book4: 'Why Agentic AI Products Fail',
     book5: 'The Agentic AI Team',
     book6: 'The Agentic AI Practitioner',
-    book7: 'Agentic AI for Product Leaders, the OneBook'
+    book7: 'Agentic AI for Product Leaders, the OneBook',
+    evals: 'The Book of Evals'
+  };
+  // These event names match the existing Umami goals. Evals is a standalone title.
+  var readEvents = {
+    book3: 'read-book-1', book4: 'read-book-2', book5: 'read-book-3',
+    book6: 'read-book-4', book7: 'read-book-5', evals: 'read-book-evals'
   };
   var isBooks = id === '6701185a-719e-4b6f-baaf-dcd504ef6b1a';
   var bookKey = isBooks ? location.pathname.split('/')[1] : '';
-  var book = books[bookKey] || '';
+  var book = Object.prototype.hasOwnProperty.call(books, bookKey) ? books[bookKey] : '';
   var utmKeys = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
   function cleanUrl(value, campaign) {
     if (!value) return '';
@@ -45,15 +51,29 @@
   script.setAttribute('data-do-not-track', 'true');
   if (isBooks) script.setAttribute('data-tag', book || 'Book site: other pages');
   script.onload = function () {
-    if (book && window.umami) window.umami.track('read-book-' + (Number(bookKey.slice(4)) - 2), {book: book});
+    if (book && window.umami) window.umami.track(readEvents[bookKey], {book: book});
   };
   document.head.appendChild(script);
 
+  var series = 'Series (not a specific book)';
   var amazonBooks = {
     '/d/0dCz9Lbx': books.book3,
     '/d/0cdvAyjn': books.book4,
-    '/d/0jhGrB91': books.book5
+    '/d/0jhGrB91': books.book5,
+    '/d/03VHltDf': books.book7,
+    '/d/0iJbsvWf': books.evals,
+    '/dp/B0HBNHDGFR': books.book3,
+    '/dp/B0HH7YGQ54': books.book6,
+    '/dp/B0HLPF92PQ': books.book7,
+    '/dp/B0H6311T43': series
   };
+  function amazonTitle(u, element) {
+    // Amazon may add a title slug before /dp/ or a referral path after the ASIN.
+    var product = u.pathname.match(/\/dp\/([A-Z0-9]{10})(?=\/|$)/i);
+    var path = product ? '/dp/' + product[1].toUpperCase() : u.pathname.replace(/\/+$/, '');
+    if (amazonBooks[path]) return amazonBooks[path];
+    return element && /series on amazon/i.test(element.textContent || '') ? series : '';
+  }
   var clickBook = '';
   function report(href, element) {
     var u;
@@ -61,10 +81,7 @@
     if (!/^https?:$/.test(u.protocol) || u.hostname === location.hostname) return;
     var amazon = /(^|\.)(amazon\.[a-z.]+|amzn\.to|a\.co)$/.test(u.hostname);
     var name = amazon ? 'amazon-click' : /(^|\.)linkedin\.com$/.test(u.hostname) ? 'linkedin-click' : u.hostname === 'data-decisions-and-clinics.com' ? 'blog-click' : 'outbound';
-    var title = amazon ? amazonBooks[u.pathname] || '' : '';
-    // A series link is not evidence of interest in a particular book.
-    if (amazon && element && /series on amazon/i.test(element.textContent || '')) title = 'Series (not a specific book)';
-    if (!title && amazon && u.pathname.indexOf('/dp/B0H6311T43') === 0) title = 'Series (not a specific book)';
+    var title = amazon ? amazonTitle(u, element) : '';
     if (!title) title = clickBook || book || 'Unassigned';
     var data = {href: cleanUrl(u.href, false), from: location.pathname, book: title};
     var params = new URLSearchParams(location.search);
@@ -79,7 +96,15 @@
     var card = target && target.closest ? target.closest('.book-card, .book-wide') : null;
     clickBook = '';
     if (isBooks && card) {
-      try { clickBook = books[new URL(card.getAttribute('href'), location.href).pathname.split('/')[1]] || ''; } catch (e) {}
+      // Catalogue cards can be articles containing links, or links themselves.
+      try {
+        var link = card.getAttribute('href') ? card : card.querySelector('a[href]');
+        var url = link && new URL(link.getAttribute('href'), location.href);
+        if (url && url.origin === location.origin) {
+          var key = url.pathname.split('/')[1];
+          if (Object.prototype.hasOwnProperty.call(books, key)) clickBook = books[key];
+        }
+      } catch (e) {}
     }
     var a = target && target.closest ? target.closest('a[href]') : null;
     if (a) report(a.getAttribute('href'), a);

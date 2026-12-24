@@ -396,8 +396,34 @@ def build_sidebar(active_md: str) -> str:
 
 # ── page shell ────────────────────────────────────────────────────────────────
 
+# Keep page descriptions independent of changes to the first paragraph.
+PAGE_DESCRIPTIONS = {
+    'OPENER.html': 'As AI takes on drafting, coding and design work, which judgments still belong to the people responsible for the product?',
+    'architect.html': 'A coding agent can produce a feature quickly. See how the solution architect checks whether it fits the larger system and can run safely.',
+    'built-before-enforced-at-the-moment.html': 'What does human approval mean when a reviewer has one second per claim? See how a product team can design and staff a meaningful review.',
+    'carry-the-weight.html': 'Follow a claim for insulin through an automated process. See where the team must take responsibility for a person whose need the platform cannot see.',
+    'deciding-what-to-build.html': 'Before staffing an AI project, compare alternatives, write the two briefs and use a prototype to decide whether the agent is worth building.',
+    'dev.html': 'Who answers for code an AI agent writes? Follow an engineering team as it shifts effort from producing code to reviewing what enters production.',
+    'governing-the-fleet.html': 'How do you oversee thousands of AI agents when nobody can read every decision? Explore which rules the system can enforce as each agent acts.',
+    'references.html': 'Find sources and examples for The Agentic AI Team, arranged by topic, from product design and supervision to agents that delegate to other agents.',
+    'scrum.html': 'Do sprints and standups still help when AI writes code? Revisit what each meeting is for and which estimates a team can still use.',
+    'silent-degradation.html': 'Six kinds of drift can change an AI product after launch. Assign someone to recognize each one and resolve gaps across teams.',
+    'staffing-by-stage.html': 'Who should supervise an AI agent at a startup, a growing company or an enterprise? See when a responsibility needs its own role or team.',
+    'the-boundary-and-the-wall.html': 'A product rule says where an AI agent must stop. See how product and engineering teams verify that the system enforces that rule.',
+    'the-calendar-the-agent-could-not-see.html': 'An airline chatbot gave a traveler outdated advice. Examine five ways information goes stale and decide who must keep the agent’s sources current.',
+    'the-green-checkmark.html': 'An AI agent passed every test using an outdated clinical guideline. Who on the team was responsible for checking the answer key?',
+    'the-people-the-agent-erodes.html': 'An expert can defer to a wrong answer, too. Find who should test the review process and protect the skills people need to challenge the agent.',
+    'the-team-member-nobody-hired.html': 'What would it mean to onboard an AI agent like a new colleague? Examine who assesses its work and decides how much authority it can earn.',
+    'the-triad-premise.html': 'Product, design and engineering teams grew up building software for people to operate. What changes when the software takes action on its own?',
+    'what-flows-between-the-cells.html': 'Follow a refund decision through a user story, a map of the agent’s authority and an architecture record. See who owns each handoff.',
+    'who-watches-the-watchers.html': 'When one AI agent reviews another’s insurance claims, how do you catch errors both agents miss? Decide where people still need to check the work.',
+    'who-watches-who-stops.html': 'Seeing a problem on a dashboard and stopping the agent require different powers. Assign responsibility for monitoring, intervention and rollback.',
+}
+
+
 def page_shell(title: str, desc: str, fname: str, meta_line: str,
                sidebar: str, body: str, prev_link: str, next_link: str) -> str:
+    desc = PAGE_DESCRIPTIONS.get(fname, desc)
     nav_prev = f'<a class="prev" href="{prev_link[0]}">{prev_link[1]}</a>' if prev_link else ""
     nav_next = f'<a class="next" href="{next_link[0]}">{next_link[1]}</a>' if next_link else ""
     nav_row = f'  <div class="chapter-nav">{nav_prev}{nav_next}</div>' if (nav_prev or nav_next) else ""

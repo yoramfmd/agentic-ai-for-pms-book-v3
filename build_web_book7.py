@@ -406,8 +406,15 @@ COMPANION_CSS = """
 """
 
 
+# Keep page descriptions independent of changes to the first paragraph.
+PAGE_DESCRIPTIONS = {
+    'appendix-five-artifacts.html': 'Five blank templates for an AI agent project cover graded cases, judge calibration, retrieval scope, agent rules and a supervisor’s record.',
+}
+
+
 def shell(title: str, desc: str, fname: str, meta: str, body: str,
           sidebar: str, pager: str) -> str:
+    desc = PAGE_DESCRIPTIONS.get(fname, desc)
     full = f"{title} · {SITE_TITLE}" if title != SITE_TITLE else SITE_TITLE
     return f"""<!DOCTYPE html>
 <html lang="en">

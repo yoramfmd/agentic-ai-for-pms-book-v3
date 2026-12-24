@@ -348,7 +348,27 @@ def build_sidebar(active_slug: str) -> str:
 
 # ── page shell ────────────────────────────────────────────────────────────────
 
+# Keep page descriptions independent of changes to the first paragraph.
+PAGE_DESCRIPTIONS = {
+    'appendix-a.html': 'See the human brief and executable brief for the same AI agent. Trace a business decision through to the instructions an engineering team can use.',
+    'ch01-ai-literacy.html': 'Learn what a language model does inside an AI agent and how the surrounding software determines what it can do on a customer’s behalf.',
+    'ch02-not-a-bridge.html': 'Map where an AI agent can act independently, when it must stop and how a product manager decides whether it has earned more authority.',
+    'ch03-not-every-problem.html': 'Use a worked example to test whether a task warrants an AI agent and estimate the costs that a token bill leaves out.',
+    'ch04-how-work-splits.html': 'Compare two ways of specifying the same behavior. See how product teams divide work between the AI agent and the people supervising it.',
+    'ch07-design-behavior.html': 'Design the limits, approvals, records and recovery steps an AI agent needs before allowing it to take an action that cannot be undone.',
+    'ch09-evals.html': 'What does a passing AI evaluation prove? Examine the judge, gaps in the test cases and what a model update can change after sign-off.',
+    'ch11-observation.html': 'Plan six ways to observe agent behavior. Decide which problems need an immediate response and which become visible only over time.',
+    'ch14-audit-trails.html': 'What will you need to explain an AI decision after the model changes? Design a record that preserves what the agent knew and did at the time.',
+    'ch15-deference.html': 'When should a person trust the AI recommendation, and when should the system defer to the person? Examine how workflow design shapes that choice.',
+    'ch18-skill-erosion.html': 'See how experienced staff can lose skills and new hires can miss the chance to develop them when AI takes over routine work.',
+    'ch20-people-never-seen.html': 'Identify who bears the cost of an AI mistake, examine how errors fall across groups and decide which decisions people should retain.',
+    'ch21-governance.html': 'Connect approval, monitoring, recovery and supervision across AI products. Decide who has the authority to change the rules as agents evolve.',
+    'two-channels.html': 'Look at the AI agent and the system that supervises it together. Trace how a failure in either can reach the person waiting for a decision.',
+}
+
+
 def page_shell(title, desc, sl, meta_line, sidebar, body, prev_link, next_link):
+    desc = PAGE_DESCRIPTIONS.get(fname(sl), desc)
     nav_prev = f'<a class="prev" href="{prev_link[0]}">{prev_link[1]}</a>' if prev_link else ""
     nav_next = f'<a class="next" href="{next_link[0]}">{next_link[1]}</a>' if next_link else ""
     nav_row = f'  <div class="chapter-nav">{nav_prev}{nav_next}</div>' if (nav_prev or nav_next) else ""
