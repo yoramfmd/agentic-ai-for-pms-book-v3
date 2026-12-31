@@ -94,59 +94,54 @@
     <div class="chapter">
       <div class="chapter-meta">Reference</div>
             <h1>Appendix H: The Post-Mortem and Dissent Ledger</h1>
-    <p><em>One post-mortem per wrong action in production; one ledger line per concern you raise, scored quarterly. Companion to Chapter 13.</em></p>
-    <hr>
-    <h3 id="part-1-the-agent-behavior-post-mortem">Part 1: The agent-behavior post-mortem</h3>
-    <p>An agent-behavior post-mortem is not an outage post-mortem. The system was up the whole time and did exactly what it was built to do; the outcome was still wrong. So it asks where the judgment was supposed to live and why it did not catch this. Three required sections:</p>
-    <p><strong>1. Did the boundary hold, and which kind of failure follows?</strong> Did the agent act inside the autonomy it was granted, in which case the boundary itself was set wrong and the fix is a product decision; or did it act outside its boundary, in which case the control failed and the fix is an engineering one? Name which, because they are different failures with different owners.</p>
-    <blockquote><p>_____</p></blockquote>
-    <p><strong>2. Which instrument caught it, or should have and did not?</strong> Name the instrument. A post-mortem that does not name the instrument gap has not found the real failure, which is usually that nobody was watching the dial that would have shown it.</p>
-    <blockquote><p>_____</p></blockquote>
-    <p><strong>3. What changes?</strong> Stated as a specific edit to the boundary, the eval set, or the instrument. Never as a vow of vigilance. A post-mortem whose action item is increased vigilance will be re-run, verbatim, in a quarter.</p>
-    <blockquote><p>_____</p></blockquote>
-    <h3 id="part-2-the-dissent-ledger">Part 2: The dissent ledger</h3>
-    <p>Every concern you raise is a prediction, and predictions can be scored. Log them. Read the ledger quarterly and compute your dissent precision: when you raised a concern, how often were you right.</p>
-    <p>The four moves the concern can take: build the artifact; translate into CEO math; replace &ldquo;when does it ship&rdquo; with &ldquo;what is our rollback time&rdquo;; use governance as a procurement filter.</p>
-    <table>
-      <thead>
-        <tr>
-          <th>Date</th>
-          <th>Concern raised</th>
-          <th>Which of the four moves it took</th>
-          <th>Prediction (what would go wrong)</th>
-          <th>Ground-truth resolution</th>
-          <th>Running dissent precision</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td></td>
-          <td></td>
-          <td></td>
-          <td></td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td></td>
-          <td></td>
-          <td></td>
-          <td></td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td></td>
-          <td></td>
-          <td></td>
-          <td></td>
-          <td></td>
-          <td></td>
-        </tr>
-      </tbody>
-    </table>
-    <p><strong>The demotion note.</strong> Apply the proficiency regime&rsquo;s demotion rule to your own objections. If your dissent precision falls, that is not a signal to raise concerns louder. It is a signal that your read of this domain has drifted, and your objections need recalibrating before they need amplifying. A signal that never varies carries no information; the room routes around the PM who is always concerned for the same reason it routes around the agent that always escalates.</p>
-    <hr>
+<p><em>One post-mortem per wrong action in production; one ledger line per concern you raise, scored quarterly. Companion to Chapter 13.</em></p><h2 id="part-1-the-agent-behavior-post-mortem">Part 1: The agent-behavior post-mortem</h2>
+<p>An agent-behavior post-mortem is not an outage post-mortem. The system was up the whole time and did exactly what it was built to do; the outcome was still wrong. So it asks where the judgment was supposed to live and why it did not catch this. Three required sections:</p>
+<p><strong>1. Did the boundary hold, and which kind of failure follows?</strong> Did the agent act inside the autonomy it was granted, in which case the boundary itself was set wrong and the fix is a product decision; or did it act outside its boundary, in which case the control failed and the fix is an engineering one? Name which, because they are different failures with different owners.</p>
+<div class="line"></div><p><strong>2. Which instrument caught it, or should have and did not?</strong> Name the instrument. A post-mortem that does not name the instrument gap has not found the real failure, which is usually that nobody was watching the dial that would have shown it.</p>
+<div class="line"></div><p><strong>3. What changes?</strong> Stated as a specific edit to the boundary, the eval set, or the instrument. Never as a vow of vigilance. A post-mortem whose action item is increased vigilance will be re-run, verbatim, in a quarter.</p>
+<div class="line"></div><h2 id="part-2-the-dissent-ledger">Part 2: The dissent ledger</h2>
+<p>Every concern you raise is a prediction, and predictions can be scored. Log them. Read the ledger quarterly and compute your dissent precision: when you raised a concern, how often were you right.</p>
+<p>The four moves the concern can take: build the artifact; translate into CEO math; replace “when does it ship” with “what is our rollback time”; use governance as a procurement filter.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Concern raised</th>
+<th>Which of the four moves it took</th>
+<th>Prediction (what would go wrong)</th>
+<th>Ground-truth resolution</th>
+<th>Running dissent precision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The demotion note.</strong> Apply the proficiency regime’s demotion rule to your own objections. If your dissent precision falls, that is not a signal to raise concerns louder. It is a signal that your read of this domain has drifted, and your objections need recalibrating before they need amplifying. A signal that never varies carries no information; the room routes around the PM who is always concerned for the same reason it routes around the agent that always escalates.</p>
+
 <div class="yf-signature">
   <div class="yf-name"><a rel="author" href="https://yoramfriedman.com/">Yoram Friedman, MD</a></div>
   <div>Physician, product leader and author of the Agentic AI Series</div>

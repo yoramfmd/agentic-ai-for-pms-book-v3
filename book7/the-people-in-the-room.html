@@ -59,7 +59,7 @@
       <div class="sidebar-brand-sub">One agent, one company, from the sentence that proposed it to the year after it launched</div></div>
     <div class="sidebar-section">Front Matter</div>
     <ul class="sidebar-list">
-      <li><a href="copyright.html">Copyright</a></li>
+      <li><a href="copyright.html">Copyright and dedication</a></li>
       <li><a href="preface.html">Before you start</a></li>
     </ul>
     <div class="sidebar-section">Part One · The argument</div>
@@ -156,7 +156,7 @@
     <div class="chapter">
       <div class="chapter-meta">Part One</div>
       <h1>Chapter 2 · The people in the room</h1>
-<h3>Four people and a number nobody could explain</h3>
+<h2 id="four-people-and-a-number-nobody-could-explain">Four people and a number nobody could explain</h2>
 <p>Days sales outstanding at Ostermill had crept up nine days over the previous year.</p>
 <p>Four people decided what to do about that. Within a year the overdue-invoice letters were being drafted by something that chose which accounts to write to and which to hand back to a person, and the whole of Part Two is how that happened. Meet them first, because the project was shaped more by who was in the room than by anything in the technology.</p>
 <p>Marcus Ellery is the controller, and the nine days bothered him less than the fact that he could not say why. He had the aging report, the collections figures, the write-offs, and four plausible explanations that each accounted for some of it. He has no objection to spending money on a problem. He has a standing objection to spending money on a version of a problem that nobody can state in a sentence.</p>
@@ -168,15 +168,15 @@
 <p>Priya Nair is the architect. Her contribution to the entire build reduces to one question she asks in different words at least six times over the following year: you have written that it will never contact an account in dispute, so what stops it. Not what discourages it. What stops it.</p>
 <p>Priya has spent a career learning which sentences in documents survive the trip into a system and which evaporate on contact. Her patience for the second kind ran out around 2019.</p>
 <p>Those four and Ruth are the people who decide. They are not the people this is about.</p>
-<h3>The people who are never in the room</h3>
+<h2 id="the-people-who-are-never-in-the-room">The people who are never in the room</h2>
 <p>There is a retired machinist in Springfield with a disputed invoice from a job he finished in April. There is a family shop in Zanesville where the owner died in the summer and his daughter is opening the mail while she works out what to do with the business. There is the Dayton machine shop from the first pages of this book, which pays in the last week of every quarter and has never once been late by its own reckoning, because in its own reckoning the quarter is the unit.</p>
 <p>None of them will ever see a dashboard. None of them agreed to any of this.</p>
 <p>This book calls them the affected people, and it does not call them users, for two reasons that are worth separating. They never opted in, so no consent was given and none can be withdrawn. And they cannot tell the difference between a policy and a mistake. When a reminder arrives five days after a death, the daughter opening the mail does not experience a retrieval failure or a gap in an escalation rule. She experiences a company that sent it.</p>
 <p>They recur in almost every chapter of this book. That is deliberate, and it is the only method I know for keeping an error rate attached to a face.</p>
-<p>There is a habit in this industry of describing the third group as an edge case, and the word is doing work that should be examined. An edge case is rare from the system's point of view. From the point of view of the machinist in Springfield, the case is not rare. It is the only interaction he has ever had with Ostermill's receivables process, it is the one he will describe to other people in his trade, and it is a hundred percent of his experience of this company.</p>
+<p>There is a habit in this industry of describing the third group as an edge case, and the word is doing work that should be examined. An edge case is rare from the system’s point of view. From the point of view of the machinist in Springfield, the case is not rare. It is the only interaction he has ever had with Ostermill’s receivables process, it is the one he will describe to other people in his trade, and it is a hundred percent of his experience of this company.</p>
 <p>Rarity is a property of the aggregate. Harm is a property of the individual. Those two facts sit in different columns of the same spreadsheet and get added together constantly.</p>
-<h3>What the dashboards cannot see</h3>
-<p>Ostermill was not flying blind. This is the part that takes a minute, because the natural assumption is that a company about to make this mistake is a company with bad measurement, and Ostermill's measurement was fine.</p>
+<h2 id="what-the-dashboards-cannot-see">What the dashboards cannot see</h2>
+<p>Ostermill was not flying blind. This is the part that takes a minute, because the natural assumption is that a company about to make this mistake is a company with bad measurement, and Ostermill’s measurement was fine.</p>
 <p>Four numbers ran receivables, and every one of them is defensible. Days sales outstanding. Percentage of invoices aged past terms. Collections per clerk. Write-offs against the small-balance policy. All four had been in use for years, all four were accurate, and all four would appear on any competent finance dashboard in this industry.</p>
 <p>Now put the agent behind them and read them again.</p>
 <p>Days sales outstanding improves if more reminders go out sooner. Percentage past terms improves the same way. Collections per clerk improves dramatically, because the clerk is no longer writing the letters. Write-offs against policy stay flat, since the policy has not changed.</p>
@@ -188,18 +188,18 @@
 <p>Four green numbers, all of them accurate, none of them wrong.</p>
 <p>And Ostermill would lose a customer of nineteen years, which would show up nine months later as an account that stopped ordering, in a quarter where several accounts stopped ordering, attributed by everyone who looks at it to the economy.</p>
 <p>The error did not go undetected. It was never a candidate for detection.</p>
-<p>That is not an oversight by whoever designed the metrics, and calling it one gets the lesson backwards. Those four numbers measure the work that was visible at the time they were designed, and the visible work was the sending. Ruth's forty-one judgment calls a week were invisible in a very specific sense: they happened inside the same person as the sending, so they never needed an instrument of their own. You could not lose the judgment without losing Ruth.</p>
+<p>That is not an oversight by whoever designed the metrics, and calling it one gets the lesson backwards. Those four numbers measure the work that was visible at the time they were designed, and the visible work was the sending. Ruth’s forty-one judgment calls a week were invisible in a very specific sense: they happened inside the same person as the sending, so they never needed an instrument of their own. You could not lose the judgment without losing Ruth.</p>
 <p>Ruth was not going anywhere.</p>
 <p>Separate the two, hand the sending to a machine, and the judgment becomes a thing that can degrade quietly while every number on the dashboard gets better. The measures this company needs do not exist yet, and the reason they do not exist is that the failure they would catch was previously impossible.</p>
 <p>So Ostermill ends up carrying two sets of numbers through the build, and the second set is the one this book is about.</p>
 <p>The first set is the one the business already runs on. Days sales outstanding, past-terms percentage, collections per clerk. The agent must not damage them, and if it does the project is over on the arithmetic alone.</p>
 <p>The second set has to be invented, and every number in it is about the holds rather than the sends. How often the agent proposes contacting somebody it should have left alone. How often a person overrides it, and in which direction, because an override that always goes one way is telling you something different from one that goes both. How long it takes anybody to notice when the answers get worse.</p>
 <p>None of those existed at Ostermill in February. None of them exists at most companies now.</p>
-<div class="rule-line"><strong>The Rule.</strong> Your metrics measure the work that was visible when you built them. Automate the visible half and the rest decays with every dashboard green.</div>
-<h3>What this book does with them</h3>
+<div class="rule"><p>Your metrics measure the work that was visible when you built them. Automate the visible half and the rest decays with every dashboard green.</p>
+</div><h2 id="what-this-book-does-with-them">What this book does with them</h2>
 <p>One thing about the shape of what follows, so it reads as evidence rather than as a story with its ending arranged in advance.</p>
 <p>Ostermill launches at the lowest autonomy that could prove anything, and stays there longer than anyone on the project expects. Four of the five phases end in a decision to do less than was proposed. One capability that everybody agreed to, and that carried the best-argued justification in the whole design, is taken away eleven weeks later by the person who approved it, and earned back a year after that.</p>
-<p>A near-miss from Ruth's ordinary week becomes, months afterward, a graded case, which is a test with her judgment attached to it, and it stops a promotion.</p>
+<p>A near-miss from Ruth’s ordinary week becomes, months afterward, a graded case, which is a test with her judgment attached to it, and it stops a promotion.</p>
 <p>The agent is still running on the last page of this book, and it still does not touch disputes, bankruptcy, or death. I am going to argue that this is the design working rather than the design falling short, and the argument is the same one Chapter 1 made about the way Ruth divides. What she knew became the agent. What she noticed became the supervision. Neither half was ever going to cover the cases where the information does not exist in any system, and a design that pretended otherwise would have been a worse design with better slides.</p>
 <p>One more thing about Ostermill, and it is a declaration rather than a note.</p>
 <p>The company does not exist. Neither do Ruth, Marcus, Tom, Dana or Priya, and neither does the machine shop in Dayton. Ostermill is a designed composite, built out of receivables operations at several real distributors, and every number attached to it was chosen to be internally consistent rather than to be impressive.</p>
@@ -211,6 +211,7 @@
 <p>One thing the composite does not buy is a project that behaves well.</p>
 <p>What follows is not an academic exercise, and it is not a research proposal with the answer worked out at the back. It is a project, and it behaves like one. Some of it goes the way the plan said it would. A good deal of it does not, and those are the parts worth reading, because a version with only the successes in it would be an advertisement. Nobody in it is stupid and nobody is a villain. They decide with what they have on the day they have to decide, and some of what they decide turns out to be wrong in a way that only becomes visible two phases later.</p>
 <p>What happens at Ostermill happens because somebody says one sentence out loud in a meeting, in late February, at the end of a monthly operations review. It is a sentence somebody is saying in your company this quarter, and it sounds like the least controversial thing anyone said that day.</p>
+
 <div class="yf-signature">
   <div class="yf-name"><a rel="author" href="https://yoramfriedman.com/">Yoram Friedman, MD</a></div>
   <div>Physician, product leader and author of the Agentic AI Series</div>

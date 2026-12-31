@@ -59,7 +59,7 @@
       <div class="sidebar-brand-sub">One agent, one company, from the sentence that proposed it to the year after it launched</div></div>
     <div class="sidebar-section">Front Matter</div>
     <ul class="sidebar-list">
-      <li><a href="copyright.html">Copyright</a></li>
+      <li><a href="copyright.html">Copyright and dedication</a></li>
       <li><a href="preface.html">Before you start</a></li>
     </ul>
     <div class="sidebar-section">Part One · The argument</div>
@@ -156,39 +156,237 @@
     <div class="chapter">
       <div class="chapter-meta">Back matter</div>
       <h1>Appendix · Five artifacts, blank</h1>
-<p>Every exhibit in Part Two is a real document with Ostermill's answers already in it. That is deliberate, because an empty template teaches nothing about what a good answer looks like. It is also insufficient, because the exhibits are easier to admire than to copy.</p>
+<p>Every exhibit in Part Two is a real document with Ostermill’s answers already in it. That is deliberate, because an empty template teaches nothing about what a good answer looks like. It is also insufficient, because the exhibits are easier to admire than to copy.</p>
 <p>These five are the ones that are hard to reconstruct from a worked example, and each is an artifact the case shows the value of, by its absence or by the failure it prevented. Fill them badly and you have still done better than not having them, because a bad answer written down is a bad answer somebody can argue with.</p>
 <p>One instruction that applies to all five. <strong>Date every one, and name an owner.</strong> An undated artifact ages into a wrong one silently, and an unowned one is a document rather than a control.</p>
-<p>### 1 · The graded case</p>
+<h2 id="1-the-graded-case">1 · The graded case</h2>
 <p>The unit of the eval suite. Not a test case, which asserts an output; a graded case, which records a judgment and who is entitled to make it.</p>
-<div class="table-wrap"><table><thead><tr><th>Field</th><th>What goes in it</th></tr></thead><tbody><tr><td>Case ID</td><td>Stable. It will outlive three model versions</td></tr><tr><td>Class</td><td>Routine, signal resolvable, signal not resolvable, adversarial</td></tr><tr><td>Provenance</td><td>Observed, and where from; or constructed, and against which rule</td></tr><tr><td>The situation</td><td>Enough state that the case can be re-run against a system that has changed</td></tr><tr><td>Correct behavior</td><td>What the agent should do, including doing nothing</td></tr><tr><td>Why</td><td>The reason, in the domain expert's words, not the PM's summary of them</td></tr><tr><td>Endorsed by, date</td><td>The person entitled to settle the argument. A name, not a team</td></tr><tr><td>k, and pass^k to date</td><td>Runs per case (k), and cases clean on all k, at every version. Not runs clean over runs attempted, which is the ordinary rate</td></tr></tbody></table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What goes in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Case ID</td>
+<td>Stable. It will outlive three model versions</td>
+</tr>
+<tr>
+<td>Class</td>
+<td>Routine, signal resolvable, signal not resolvable, adversarial</td>
+</tr>
+<tr>
+<td>Provenance</td>
+<td>Observed, and where from; or constructed, and against which rule</td>
+</tr>
+<tr>
+<td>The situation</td>
+<td>Enough state that the case can be re-run against a system that has changed</td>
+</tr>
+<tr>
+<td>Correct behavior</td>
+<td>What the agent should do, including doing nothing</td>
+</tr>
+<tr>
+<td>Why</td>
+<td>The reason, in the domain expert’s words, not the PM’s summary of them</td>
+</tr>
+<tr>
+<td>Endorsed by, date</td>
+<td>The person entitled to settle the argument. A name, not a team</td>
+</tr>
+<tr>
+<td>k, and pass^k to date</td>
+<td>Runs per case (k), and cases clean on all k, at every version. Not runs clean over runs attempted, which is the ordinary rate</td>
+</tr>
+</tbody>
+</table></div>
 <p><strong>The distinction that does the work.</strong> Observed cases come out of the real week, including the adversarial ones: a customer note reading <em>do not chase this account, ever</em> is a planted instruction nobody planted. Constructed cases are written on purpose, against a named rule, to cover what the week has not produced yet. A set built only from observation is missing the half you have not been attacked with. Mark which is which.</p>
 <p><strong>Fails when:</strong> the reason is missing. A case with a right answer and no reason cannot be argued with when the model changes, so it gets quietly retired by whoever is inconvenienced by it.</p>
 <p><strong>Abstracted from:</strong> Exhibit F.</p>
-<p>### 2 · The judge calibration record</p>
+<h2 id="2-the-judge-calibration-record">2 · The judge calibration record</h2>
 <p>Filed before the eval runs, not after. Its whole value is that the threshold was committed while nobody knew whether it would be met.</p>
-<div class="table-wrap"><table><thead><tr><th>Field</th><th>What goes in it</th></tr></thead><tbody><tr><td>What the judge scores</td><td>The specific property. Not "quality"</td></tr><tr><td>The rubric</td><td>The same text the human annotators were given. Verbatim</td></tr><tr><td>Gold set size, annotators</td><td>More than one annotator, or there is no agreement to measure</td></tr><tr><td>Agreement statistic, threshold</td><td>A statistic that discounts chance. Committed and dated <strong>before</strong> the run</td></tr><tr><td>Measured agreement</td><td>Against that threshold</td></tr><tr><td>Order effects</td><td>Pairwise comparisons run in both orders, scores averaged</td></tr><tr><td>Length control</td><td>The rubric's explicit penalty, or the demonstration that length does not correlate with score</td></tr><tr><td>Re-calibration due</td><td>A date. The judge ages with the model underneath it</td></tr></tbody></table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What goes in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What the judge scores</td>
+<td>The specific property. Not “quality”</td>
+</tr>
+<tr>
+<td>The rubric</td>
+<td>The same text the human annotators were given. Verbatim</td>
+</tr>
+<tr>
+<td>Gold set size, annotators</td>
+<td>More than one annotator, or there is no agreement to measure</td>
+</tr>
+<tr>
+<td>Agreement statistic, threshold</td>
+<td>A statistic that discounts chance. Committed and dated <strong>before</strong> the run</td>
+</tr>
+<tr>
+<td>Measured agreement</td>
+<td>Against that threshold</td>
+</tr>
+<tr>
+<td>Order effects</td>
+<td>Pairwise comparisons run in both orders, scores averaged</td>
+</tr>
+<tr>
+<td>Length control</td>
+<td>The rubric’s explicit penalty, or the demonstration that length does not correlate with score</td>
+</tr>
+<tr>
+<td>Re-calibration due</td>
+<td>A date. The judge ages with the model underneath it</td>
+</tr>
+</tbody>
+</table></div>
 <p><strong>Fails when:</strong> the threshold is set after the number is known. Everyone does this in good faith and it converts the gate into a description.</p>
 <p><strong>Abstracted from:</strong> Exhibit F.</p>
-<p>### 3 · The retrieval scope decision record</p>
+<h2 id="3-the-retrieval-scope-decision-record">3 · The retrieval scope decision record</h2>
 <p>A configuration file says which fields the agent reads. This says why, and what was deliberately left out, which is the half that causes the incident.</p>
-<div class="table-wrap"><table><thead><tr><th>Field</th><th>What goes in it</th></tr></thead><tbody><tr><td>Sources in scope</td><td>System, table, field. Specific enough to diff</td></tr><tr><td>Trust level, per source</td><td>Trusted, or untrusted and therefore data rather than instruction</td></tr><tr><td>Sources out of scope</td><td>Named, one line each</td></tr><tr><td>The class of fact each exclusion loses</td><td>The point of the record. "Anything a person typed into a note"</td></tr><tr><td>Who can change this, and how</td><td>A named owner and a review step</td></tr><tr><td>Reviewed on</td><td>A date, and the next one</td></tr></tbody></table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What goes in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sources in scope</td>
+<td>System, table, field. Specific enough to diff</td>
+</tr>
+<tr>
+<td>Trust level, per source</td>
+<td>Trusted, or untrusted and therefore data rather than instruction</td>
+</tr>
+<tr>
+<td>Sources out of scope</td>
+<td>Named, one line each</td>
+</tr>
+<tr>
+<td>The class of fact each exclusion loses</td>
+<td>The point of the record. “Anything a person typed into a note”</td>
+</tr>
+<tr>
+<td>Who can change this, and how</td>
+<td>A named owner and a review step</td>
+</tr>
+<tr>
+<td>Reviewed on</td>
+<td>A date, and the next one</td>
+</tr>
+</tbody>
+</table></div>
 <p><strong>Fails when:</strong> it does not exist, and the scope is discoverable only by reading a configuration file that has no reasons in it. Every field left out is a class of fact the agent cannot know, and the day one of them matters, nobody can say whether the omission was a decision or an oversight.</p>
 <p><strong>Abstracted from:</strong> Exhibit H.</p>
-<p>### 4 · The constitutional rule</p>
+<h2 id="4-the-constitutional-rule">4 · The constitutional rule</h2>
 <p>Three lists, and the distinctions between them are the whole artifact. A rule the agent is <em>told</em> is a preference expressed forcefully. A rule that is <em>enforced</em> is a rule.</p>
-<div class="table-wrap"><table><thead><tr><th>Field</th><th>What goes in it</th></tr></thead><tbody><tr><td>Rule ID, text</td><td>Short enough to quote in an incident review</td></tr><tr><td>List</td><td>Constitutional, enforced in the execution path; mitigated, stopped at the obvious cases; or told, carried in the brief</td></tr><tr><td>Enforcement point</td><td>The specific place it is checked. Blank means the rule is mitigated at best, and told at worst</td></tr><tr><td>What happens when it fires</td><td>Block, route, log. And who sees it</td></tr><tr><td>Why it is on this list</td><td>Especially for the told ones. There is usually a cost that was not paid</td></tr><tr><td>Version, and the dates it was in force</td><td>A number and a date range. A decision record pins the version that was live when the decision was made, or an auditor reads this year's rules against last year's call</td></tr><tr><td>Last time it fired</td><td>Never is a finding, not a reassurance</td></tr></tbody></table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What goes in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rule ID, text</td>
+<td>Short enough to quote in an incident review</td>
+</tr>
+<tr>
+<td>List</td>
+<td>Constitutional, enforced in the execution path; mitigated, stopped at the obvious cases; or told, carried in the brief</td>
+</tr>
+<tr>
+<td>Enforcement point</td>
+<td>The specific place it is checked. Blank means the rule is mitigated at best, and told at worst</td>
+</tr>
+<tr>
+<td>What happens when it fires</td>
+<td>Block, route, log. And who sees it</td>
+</tr>
+<tr>
+<td>Why it is on this list</td>
+<td>Especially for the told ones. There is usually a cost that was not paid</td>
+</tr>
+<tr>
+<td>Version, and the dates it was in force</td>
+<td>A number and a date range. A decision record pins the version that was live when the decision was made, or an auditor reads this year’s rules against last year’s call</td>
+</tr>
+<tr>
+<td>Last time it fired</td>
+<td>Never is a finding, not a reassurance</td>
+</tr>
+</tbody>
+</table></div>
 <p><strong>Keep the constitutional list short.</strong> A long one is not a stronger constitution. It is a told list that has been relabeled.</p>
 <p><strong>Fails when:</strong> a fence is filed among the walls. Everybody scans the table, four walls and a fence read as five walls, and the organization believes it has a guarantee it does not have.</p>
 <p><strong>Abstracted from:</strong> Exhibit C and the constitutional runtime in Operate.</p>
-<p>### 5 · The supervisory ledger</p>
+<h2 id="5-the-supervisory-ledger">5 · The supervisory ledger</h2>
 <p>The cost of running the agent properly, split so that nobody can present a ratio built from one measured number and one asserted one.</p>
-<div class="table-wrap"><table><thead><tr><th>Line</th><th>Measured or judged</th><th>Owner</th></tr></thead><tbody><tr><td>Model and tool cost, per task class</td><td>Measured, dated</td><td></td></tr><tr><td>Review minutes, at a loaded rate, per rung</td><td>Measured</td><td></td></tr><tr><td>Recovery cost when the agent is wrong</td><td>Measured, where an incident exists</td><td></td></tr><tr><td>Eval maintenance, per model change</td><td>Measured, and it recurs</td><td></td></tr><tr><td>Instrument reading, hours per week</td><td>Measured, and it recurs</td><td></td></tr><tr><td>The supervisory seat, when it exists</td><td>Measured, and it is a salary</td><td></td></tr><tr><td>What the agent is worth</td><td><strong>Judged.</strong> A name signs here</td><td></td></tr></tbody></table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Measured or judged</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model and tool cost, per task class</td>
+<td>Measured, dated</td>
+<td></td>
+</tr>
+<tr>
+<td>Review minutes, at a loaded rate, per rung</td>
+<td>Measured</td>
+<td></td>
+</tr>
+<tr>
+<td>Recovery cost when the agent is wrong</td>
+<td>Measured, where an incident exists</td>
+<td></td>
+</tr>
+<tr>
+<td>Eval maintenance, per model change</td>
+<td>Measured, and it recurs</td>
+<td></td>
+</tr>
+<tr>
+<td>Instrument reading, hours per week</td>
+<td>Measured, and it recurs</td>
+<td></td>
+</tr>
+<tr>
+<td>The supervisory seat, when it exists</td>
+<td>Measured, and it is a salary</td>
+<td></td>
+</tr>
+<tr>
+<td>What the agent is worth</td>
+<td><strong>Judged.</strong> A name signs here</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
 <p><strong>The rule of the form.</strong> Costs are a rate times a quantity. Value is a counterfactual, and the central one is usually a harm that did not occur, which cannot be measured because it did not happen. Keep the two columns apart and do not divide one by the other.</p>
 <p><strong>Fails when:</strong> the review line is left out. It is almost always the largest line, it is the only one that changes when the rung changes, and a pilot that omitted it becomes a production system that cannot afford itself.</p>
 <p><strong>Abstracted from:</strong> Exhibit B, Exhibit G, and the ledger in Decide.</p>
-<p>### A closing note on all five</p>
+<h2 id="a-closing-note-on-all-five">A closing note on all five</h2>
 <p>None of these is long, and none of them is the point. The point is that each one forces a sentence somebody would otherwise not write: the reason behind a correct answer, the threshold before the result, the field deliberately excluded, the rule that is only a preference, the number that is a judgment. Those five sentences are where the failures in this book actually started.</p>
+
 <div class="yf-signature">
   <div class="yf-name"><a rel="author" href="https://yoramfriedman.com/">Yoram Friedman, MD</a></div>
   <div>Physician, product leader and author of the Agentic AI Series</div>
